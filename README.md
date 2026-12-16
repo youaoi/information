@@ -6,6 +6,16 @@ GitHub Pages で公開されています: https://youaoi.github.io/information/
 
 ## 📋 掲載プロジェクト
 
+### MCP
+
+#### swipe-decision-cards-mcp
+- AIエージェントからの質問をカードにためて、スマートフォンでスワイプして回答できるMCPサーバー
+- [GitHub リポジトリ](https://github.com/youaoi/swipe-decision-cards-mcp)
+
+#### playwright-mcp-dualhead
+- 普段はAIがheadlessブラウザを操作し、ログインや2FAなど人が必要な場面だけを手元の画面やスマートフォンに引き継ぐPlaywright MCPサーバー
+- [GitHub リポジトリ](https://github.com/youaoi/playwright-mcp-dualhead)
+
 ### App
 
 #### My QR Reader

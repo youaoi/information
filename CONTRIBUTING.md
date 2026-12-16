@@ -5,8 +5,9 @@
 
 ## 掲載セクション
 
-`docs/index.html` と `README.md` には、次の3つのセクションがあります。
+`docs/index.html` と `README.md` には、次の4つのセクションがあります。
 
+- **MCP**: MCPサーバー
 - **App**: iOS・macOSなどのアプリ
 - **Chrome拡張**: Chrome Web Storeで配布する拡張機能
 - **VS Code拡張**: VS Code Marketplaceで配布する拡張機能
