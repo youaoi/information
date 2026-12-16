@@ -19,6 +19,7 @@ GitHub Pages で公開されています: https://youaoi.github.io/information/
 - [GitHub リポジトリ](https://github.com/youaoi/playwright-mcp-dualhead)
 - [使い方（日本語）](https://github.com/youaoi/playwright-mcp-dualhead/blob/main/README.ja.md)
 - [Releases](https://github.com/youaoi/playwright-mcp-dualhead/releases)
+- [npm](https://www.npmjs.com/package/playwright-mcp-dualhead)
 
 ### App
 
