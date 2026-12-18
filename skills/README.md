@@ -1,22 +1,39 @@
-# Claude Skills
+# Agent Skills
 
-Shared source for my Claude Code skills, so they can be installed on every PC/Mac.
+Shared source for my AI coding agent skills (Claude Code, Antigravity, T3 Code, etc.), so they can be installed on every PC/Mac.
 
-| Skill | Purpose |
-|---|---|
-| [task-orchestrator](task-orchestrator/SKILL.md) | Splits development work across Opus / Sonnet / Haiku and runs Haiku subagents in parallel |
-| [dig](dig/SKILL.md) | Interviews me about a plan or design until we share an understanding: maps risky assumptions first, then asks up to 3 questions per round in Claude Code's question dialog (recommended option first, with pros and cons), checks failure modes and a completion checklist, and keeps a dig log in `docs/dig/` (based on [ryonakae/dotfiles](https://github.com/ryonakae/dotfiles/tree/master/config/.agents/skills/dig), with extra trigger phrases; also inspired by [fumiya-kume/claude-code](https://github.com/fumiya-kume/claude-code/tree/master/dig)) |
-| [grill-me](grill-me/SKILL.md) | Alias of `dig`; also triggered by phrases like "ask me if anything is unclear" |
-| [ai-dev-team](ai-dev-team/SKILL.md) | Multi-session team development guide separating coordinator, advisor (read-only), and specialists across branches/worktrees, supporting repository, Obsidian, or Notion org-docs with project-local low-cost kit scaffolding ([Setup guide](ai-dev-team/README.md)) |
-| [ask-jev](ask-jev/SKILL.md) | Delegates classification, scoring, boolean checks, and policy choices to TypeSafe Jev (`System One`) with probability thresholds and retry script ([Install manual](ask-jev/README.md)) |
+Each multi-environment skill ships a generic `SKILL.md` plus environment-specific `adapters/` or scaffolding scripts. Copying the generic `SKILL.md` works out of the box, and **building/scaffolding an environment-optimized file at install time** removes unused branches for lower token cost and higher accuracy.
+
+| Skill | Purpose | Guide |
+|---|---|---|
+| [task-orchestrator](task-orchestrator/SKILL.md) | Splits **single-session** work across model tiers (High / Standard / Fast) and parallel subagents; includes adapters for Claude Code, Antigravity, and T3 Code | [README](task-orchestrator/README.md) |
+| [ai-dev-team](ai-dev-team/SKILL.md) | **Multi-session** team development guide (coordinator, read-only advisor, specialists) with repository, Obsidian, or Notion org-docs and project-local low-cost kit scaffolding | [README](ai-dev-team/README.md) |
+| [dig](dig/SKILL.md) | Interviews the user about a plan or design (risky assumptions, up to 3 questions/round, failure modes, completion checklist) and maintains a dig log in `docs/dig/` | [README](dig/README.md) |
+| [grill-me](grill-me/SKILL.md) | Lightweight alias of `dig` (`grill me`, etc.) | — |
+| [ask-jev](ask-jev/SKILL.md) | Delegates classification, scoring, boolean checks, and policy choices to TypeSafe Jev (`System One`) with probability thresholds and retry script | [README](ask-jev/README.md) |
 
 ## Install (user level, all projects)
+
+### Quick copy (generic)
 
 ```bash
 git clone https://github.com/youaoi/information.git
 mkdir -p ~/.claude/skills
 cp -R information/skills/task-orchestrator information/skills/dig information/skills/grill-me information/skills/ai-dev-team information/skills/ask-jev ~/.claude/skills/
-chmod +x ~/.claude/skills/ask-jev/scripts/ask-jev.sh ~/.claude/skills/ai-dev-team/scripts/*.sh
+chmod +x ~/.claude/skills/ask-jev/scripts/ask-jev.sh \
+         ~/.claude/skills/ai-dev-team/scripts/*.sh \
+         ~/.claude/skills/task-orchestrator/scripts/*.sh \
+         ~/.claude/skills/dig/scripts/*.sh
+```
+
+### Optimized install per agent (recommended for lower token cost)
+
+```bash
+# Example: optimize task-orchestrator and dig for Claude Code (or use antigravity / t3-code)
+bash information/skills/task-orchestrator/scripts/build-skill.sh \
+  --adapter claude-code --out ~/.claude/skills/task-orchestrator/SKILL.md --force
+bash information/skills/dig/scripts/build-skill.sh \
+  --adapter claude-code --out ~/.claude/skills/dig/SKILL.md --force
 ```
 
 On Windows PowerShell:
@@ -27,8 +44,10 @@ New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 foreach ($s in "task-orchestrator","dig","grill-me","ai-dev-team","ask-jev") { Copy-Item -Recurse -Force "information\skills\$s" "$HOME\.claude\skills\" }
 ```
 
-Note on `ask-jev` & `ai-dev-team`:
-- `ask-jev` requires `TYPESAFE_API_KEY` (or a proxy network secret for `api.typesafe.ai`). Its bundled script targets Mac/Linux (`bash` + `curl`); if you use it on Windows PowerShell, create/adapt a PowerShell wrapper for your environment (see [ask-jev/README.md](ask-jev/README.md) for an untested sample).
-- `ai-dev-team` assumes an environment that supports multiple sessions with cross-session messaging (and Obsidian MCP or Notion MCP/API if managing org docs externally). Its optional helper scripts (`scripts/*.sh`) target Mac/Linux and can scaffold a project-local optimized kit (`docs/team/rules.md` + `scripts/team/`); adapt them for PowerShell if needed (see [ai-dev-team/README.md](ai-dev-team/README.md)).
+## Notes
 
-Update later with `git pull` and copy again. Restart Claude Code to pick up changes.
+- **`task-orchestrator` vs `ai-dev-team`**: Use `task-orchestrator` for single-session subagent fan-out; use `ai-dev-team` for multi-session long-running projects with dedicated branches and org docs.
+- **`ask-jev`**: Requires `TYPESAFE_API_KEY` (or a proxy network secret for `api.typesafe.ai`). Bundled scripts target Mac/Linux (`bash` + `curl`); on Windows PowerShell, adapt/create scripts for your environment (see [ask-jev/README.md](ask-jev/README.md) for an untested sample).
+- **`ai-dev-team`**: Assumes cross-session messaging (and Obsidian MCP or Notion MCP/API when using external org docs). Run `scripts/render-doc.sh init-org` once per project to deploy a lightweight project-local `docs/team/rules.md` + `scripts/team/`.
+
+Update later with `git pull` and copy/rebuild again. Restart your agent to pick up changes.
