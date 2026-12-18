@@ -26,11 +26,16 @@
 
 ## 導入ガイド
 
-### Step 1. リポジトリを取得する
+### Step 1. `skills/` 以下だけを取得する（sparse-checkout）
+
+本リポジトリの `docs/` 配下にはアプリ紹介ページ用の動画・画像が含まれるため、`sparse-checkout` で **`skills/` のみ** を軽量に取得します（Git 2.25+、Mac / Linux / Windows 共通）。
 
 ```bash
-git clone https://github.com/youaoi/information.git
+git clone --filter=blob:none --sparse --depth=1 https://github.com/youaoi/information.git
+git -C information sparse-checkout set skills
 ```
+
+※ 更新時も `git -C information pull` を実行するだけで `skills/` 以下だけが最新化されます。
 
 ### Step 2. スキルの配置先を決める
 
@@ -86,7 +91,8 @@ bash information/skills/dig/scripts/build-skill.sh \
 - **Windows PowerShell**:
 
 ```powershell
-git clone https://github.com/youaoi/information.git
+git clone --filter=blob:none --sparse --depth=1 https://github.com/youaoi/information.git
+git -C information sparse-checkout set skills
 $SkillsDir = "$HOME\.claude\skills"
 New-Item -ItemType Directory -Force $SkillsDir | Out-Null
 foreach ($s in "task-orchestrator","ai-dev-team","dig","grill-me","ask-jev") {
