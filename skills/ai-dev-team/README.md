@@ -8,7 +8,7 @@
 `ai-dev-team` では **スキル本体を「プロジェクト専用キットのジェネレーター」** として使います。
 
 1. **統括（立ち上げ時のみ）**: `ai-dev-team` を使い、`scripts/render-doc.sh init-org` で選んだ 1 方式（`repo` / `obsidian` / `notion`）の確定値だけを焼き込んだ軽量 `docs/team/rules.md` と、プロジェクト内 `scripts/team/` を展開します。
-2. **日々の担当セッション（N 人）**: `ai-dev-team` スキル本体は読まず、プロジェクト内の `docs/team/rules.md`（約 25〜30 行・分岐なし）と `scripts/team/` だけを使って作業します。
+2. **日々の担当セッション（N 人）**: `ai-dev-team` スキル本体は読まず、プロジェクト内の `docs/team/rules.md`（約 20 行・分岐なし）と `scripts/team/` だけを使って作業します。
 3. **展開後はプロジェクトの所有物**: プロジェクト側へコピーした `rules.md` や `scripts/team/check-team.sh` には、プロジェクト固有の再発防止チェックや Notion 用の薄い API ラッパーなどを自由に追記して育てられます。
 
 ## 含まれるファイル
