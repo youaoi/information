@@ -64,6 +64,28 @@ if [[ $sh_err -eq 0 ]]; then
   echo "[OK] Shell scripts ($sh_count checked): syntax and +x OK."
 fi
 
+# 1b. Python script syntax & executable permission
+py_count=0
+py_err=0
+while IFS= read -r py_file; do
+  py_count=$((py_count + 1))
+  if command -v python3 >/dev/null 2>&1; then
+    if ! python3 -B -c "import ast, pathlib, sys; ast.parse(pathlib.Path(sys.argv[1]).read_text(encoding='utf-8'), filename=sys.argv[1])" "$py_file" 2>&1; then
+      echo "[FAIL] Python syntax error: $py_file" >&2
+      py_err=1
+      failed=1
+    fi
+  fi
+  if [[ ! -x "$py_file" ]]; then
+    echo "[FAIL] Not executable (+x missing): $py_file" >&2
+    py_err=1
+    failed=1
+  fi
+done < <(find "$target_dir" -type f -name '*.py' | sort)
+if [[ $py_count -gt 0 && $py_err -eq 0 ]]; then
+  echo "[OK] Python scripts ($py_count checked): syntax and +x OK."
+fi
+
 # 2. Secrets & personal home paths
 secret_pattern='BEGIN (RSA|EC|DSA|OPENSSH|PGP|PRIVATE) KEY|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|xox[baprs]-[A-Za-z0-9-]{10,}'
 home_path_pattern='(/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/|C:\\Users\\[A-Za-z0-9._-]+\\)'

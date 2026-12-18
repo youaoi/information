@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **後継スキル [ask-decision](../ask-decision/README.md) への移行・本スキルの削除を推奨します**
-> 新規導入や今後の運用は、TypeSafe Jev・Google Gemini Decision 2・OpenAI GPT Decisions をインストール時に最小構成で切り替えられる後継スキル [ask-decision](../ask-decision/README.md)（`--provider jev`）をご利用ください。
+> 新規導入や今後の運用は、TypeSafe Jev・Google Gemini Decision 2・OpenAI GPT Decisions を統一 I/O で切り替えられ、許可プロバイダ固定（`--configure jev`）にも対応した後継スキル [ask-decision](../ask-decision/README.md) をご利用ください。
 > トリガー重複を防ぐため、`ask-decision` へ移行した後はローカルの旧 `ask-jev` ディレクトリ（例: `~/.claude/skills/ask-jev` や `~/.agents/skills/ask-jev`）を削除することをおすすめします。
 
 [TypeSafe System One](https://docs.typesafe.ai/llms.txt) の **Jev** に、分類・採点・真偽判定・方針選択などの判断を委ねるスキルです（互換維持用）。

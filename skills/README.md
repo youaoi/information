@@ -14,7 +14,7 @@
 | [ai-dev-team](ai-dev-team/SKILL.md) | **複数セッション**・長期プロジェクトを役割分担（統括・相談役・専門職）と専用ブランチ＋組織資料（リポジトリ / Obsidian / Notion）で運用 | [README](ai-dev-team/README.md) |
 | [dig](dig/SKILL.md) | プラン・設計・技術判断を前提の洗い出しからラウンド制で深掘りし、`docs/dig/` に dig log を残す | [README](dig/README.md) |
 | [grill-me](grill-me/SKILL.md) | `dig` の軽量エイリアス（`grill me` 等で起動） | — |
-| [ask-decision](ask-decision/SKILL.md) | **推奨（`ask-jev` 後継）**。TypeSafe Jev・Gemini Decision 2・OpenAI GPT Decisions をインストール時に 1 社最小構成で切り替え、分類・採点・真偽判定・方針選択を委譲 | [README](ask-decision/README.md) |
+| [ask-decision](ask-decision/SKILL.md) | **推奨（`ask-jev` 後継）**。TypeSafe Jev・Gemini Decision 2・OpenAI GPT Decisions を統一 I/O＋Python 標準ライブラリ 1 本で切り替え（`--configure` で許可プロバイダ・優先順を固定可能） | [README](ask-decision/README.md) |
 | [ask-jev](ask-jev/SKILL.md) | （互換維持用）TypeSafe Jev 単体版。`ask-decision` 移行後はローカルからの削除を推奨 | [README](ask-jev/README.md) |
 
 > **迷ったときの使い分け**
@@ -62,14 +62,16 @@ cp -R information/skills/task-orchestrator \
       information/skills/ai-dev-team \
       information/skills/dig \
       information/skills/grill-me \
+      information/skills/ask-decision \
       "$SKILLS_DIR/"
 
 chmod +x "$SKILLS_DIR/ai-dev-team/scripts/"*.sh \
          "$SKILLS_DIR/task-orchestrator/scripts/"*.sh \
-         "$SKILLS_DIR/dig/scripts/"*.sh
+         "$SKILLS_DIR/dig/scripts/"*.sh \
+         "$SKILLS_DIR/ask-decision/scripts/ask_decision.py"
 ```
 
-続けて、利用環境に合わせて最適化ビルドを実行します（`ask-decision` は選んだ 1 プロバイダの最小構成 2 ファイルだけを配置）。
+続けて、利用環境に合わせて最適化設定を行います。
 
 ```bash
 # Claude Code 向け（dig には allowed-tools も自動付与）
@@ -78,9 +80,8 @@ bash information/skills/task-orchestrator/scripts/build-skill.sh \
 bash information/skills/dig/scripts/build-skill.sh \
   --adapter claude-code --out "$SKILLS_DIR/dig/SKILL.md" --force
 
-# ask-decision（jev / gemini / openai から 1 つを選択して最小構成を配置）
-bash information/skills/ask-decision/scripts/build-skill.sh \
-  --provider jev --out "$SKILLS_DIR/ask-decision" --force
+# ask-decision の許可プロバイダと優先順を固定（使わない口を閉じる: jev / gemini / openai）
+python3 "$SKILLS_DIR/ask-decision/scripts/ask_decision.py" --configure jev
 
 # 旧 ask-jev を導入済みの場合は、トリガー重複を防ぐため削除を推奨
 rm -rf "$SKILLS_DIR/ask-jev"
@@ -106,28 +107,24 @@ foreach ($s in "task-orchestrator","ai-dev-team","dig","grill-me","ask-decision"
 }
 # 旧 ask-jev を導入済みの場合は削除を推奨
 Remove-Item -Recurse -Force "$SkillsDir\ask-jev" -ErrorAction SilentlyContinue
+# ask-decision の許可プロバイダを固定（例: jev / gemini,jev / openai）
+python "$SkillsDir\ask-decision\scripts\ask_decision.py" --configure jev
 ```
 
 > **Windows PowerShell を利用する場合の補足**
-> 同梱の補助スクリプト（`scripts/*.sh`）は Mac / Linux (`bash`) 中心です。PowerShell 上でスクリプトを使いたい場合は、取り込み時に自身の判断・環境に合わせて PowerShell 版を作成して利用してください（`ask-decision` の未検証参考スニペットは [ask-jev/README.md](ask-jev/README.md) を参照）。
+> `ask-decision` は Python 3 標準ライブラリのみで実装されているため、Windows でもそのまま動作します。その他の `scripts/*.sh` は Mac / Linux (`bash`) 中心のため、PowerShell 上で使う場合は取り込み時に各自の環境に合わせて作成・調整してください。
 
 ---
 
 ### Step 4. スキル別の初期設定（必要なものだけ）
 
 #### `ask-decision` を使う場合
-選択したプロバイダに応じて API キーと許可ホストを設定します（詳細は [ask-decision/README.md](ask-decision/README.md)）。
+許可したプロバイダに応じて API キーと許可ホストを設定します（詳細は [ask-decision/README.md](ask-decision/README.md)）。
 - **`jev`**: `TYPESAFE_API_KEY`（[TypeSafe Console](https://console.typesafe.ai/keys)）／許可ホスト `api.typesafe.ai`
 - **`gemini`**: `GEMINI_API_KEY`（[Google AI Studio](https://aistudio.google.com/apikey)）／許可ホスト `generativelanguage.googleapis.com`
 - **`openai`**: `OPENAI_API_KEY`（[OpenAI API Keys](https://platform.openai.com/api-keys)）／許可ホスト `api.openai.com`
 
-```bash
-# 例: --provider jev の疎通確認
-export TYPESAFE_API_KEY="your_api_key_here"
-bash "$SKILLS_DIR/ask-decision/scripts/ask-decision.sh" <<'EOF'
-{"model":"jev-latest","state":"接続テスト","questions":{"ok":{"type":"noul","instructions":"正常に解釈できますか？"}}}
-EOF
-```
+動作確認手順（共通 JSON での疎通チェック）は [ask-decision/README.md](ask-decision/README.md) を参照してください。
 
 #### `ai-dev-team` をプロジェクトへ導入する場合
 統括が最初に 1 回だけプロジェクト最適化キットを展開し、**日々の担当セッションはスキル本体ではなく展開先の `docs/team/rules.md`（約 20 行）と `scripts/team/` だけを使う**のが最も低コストです（詳細は [ai-dev-team/README.md](ai-dev-team/README.md)）。
