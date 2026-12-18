@@ -14,13 +14,14 @@
 | [ai-dev-team](ai-dev-team/SKILL.md) | **複数セッション**・長期プロジェクトを役割分担（統括・相談役・専門職）と専用ブランチ＋組織資料（リポジトリ / Obsidian / Notion）で運用 | [README](ai-dev-team/README.md) |
 | [dig](dig/SKILL.md) | プラン・設計・技術判断を前提の洗い出しからラウンド制で深掘りし、`docs/dig/` に dig log を残す | [README](dig/README.md) |
 | [grill-me](grill-me/SKILL.md) | `dig` の軽量エイリアス（`grill me` 等で起動） | — |
-| [ask-jev](ask-jev/SKILL.md) | 分類・採点・真偽判定・方針選択を TypeSafe の Jev（`System One`）へ委ね、確率しきい値で判断（不確かならユーザー確認） | [README](ask-jev/README.md) |
+| [ask-decision](ask-decision/SKILL.md) | **推奨（`ask-jev` 後継）**。TypeSafe Jev・Gemini Decision 2・OpenAI GPT Decisions をインストール時に 1 社最小構成で切り替え、分類・採点・真偽判定・方針選択を委譲 | [README](ask-decision/README.md) |
+| [ask-jev](ask-jev/SKILL.md) | （互換維持用）TypeSafe Jev 単体版。`ask-decision` 移行後はローカルからの削除を推奨 | [README](ask-jev/README.md) |
 
 > **迷ったときの使い分け**
 > - 1 セッション内で調査や定型編集を並列化したい → `task-orchestrator`
 > - 複数担当を立てて専用ブランチで継続的に開発したい → `ai-dev-team`
 > - 実装前に仕様・設計の穴を質問で詰めたい → `dig`（または `grill-me`）
-> - git 操作や方針の迷いに確率付き判定を入れたい → `ask-jev`
+> - git 操作や方針の迷いに確率付き判定を入れたい → `ask-decision`（Jev / Gemini Decision 2 / GPT Decisions）
 
 ---
 
@@ -61,16 +62,14 @@ cp -R information/skills/task-orchestrator \
       information/skills/ai-dev-team \
       information/skills/dig \
       information/skills/grill-me \
-      information/skills/ask-jev \
       "$SKILLS_DIR/"
 
-chmod +x "$SKILLS_DIR/ask-jev/scripts/ask-jev.sh" \
-         "$SKILLS_DIR/ai-dev-team/scripts/"*.sh \
+chmod +x "$SKILLS_DIR/ai-dev-team/scripts/"*.sh \
          "$SKILLS_DIR/task-orchestrator/scripts/"*.sh \
          "$SKILLS_DIR/dig/scripts/"*.sh
 ```
 
-続けて、利用環境に合わせて最適化 `SKILL.md` を上書き生成します。
+続けて、利用環境に合わせて最適化ビルドを実行します（`ask-decision` は選んだ 1 プロバイダの最小構成 2 ファイルだけを配置）。
 
 ```bash
 # Claude Code 向け（dig には allowed-tools も自動付与）
@@ -78,6 +77,13 @@ bash information/skills/task-orchestrator/scripts/build-skill.sh \
   --adapter claude-code --out "$SKILLS_DIR/task-orchestrator/SKILL.md" --force
 bash information/skills/dig/scripts/build-skill.sh \
   --adapter claude-code --out "$SKILLS_DIR/dig/SKILL.md" --force
+
+# ask-decision（jev / gemini / openai から 1 つを選択して最小構成を配置）
+bash information/skills/ask-decision/scripts/build-skill.sh \
+  --provider jev --out "$SKILLS_DIR/ask-decision" --force
+
+# 旧 ask-jev を導入済みの場合は、トリガー重複を防ぐため削除を推奨
+rm -rf "$SKILLS_DIR/ask-jev"
 
 # Antigravity 向けの場合は --adapter antigravity を指定
 # T3 Code（マルチプロバイダ）向け task-orchestrator は --adapter t3-code を指定
@@ -95,30 +101,33 @@ git clone --filter=blob:none --sparse --depth=1 https://github.com/youaoi/inform
 git -C information sparse-checkout set skills
 $SkillsDir = "$HOME\.claude\skills"
 New-Item -ItemType Directory -Force $SkillsDir | Out-Null
-foreach ($s in "task-orchestrator","ai-dev-team","dig","grill-me","ask-jev") {
+foreach ($s in "task-orchestrator","ai-dev-team","dig","grill-me","ask-decision") {
   Copy-Item -Recurse -Force "information\skills\$s" "$SkillsDir\"
 }
+# 旧 ask-jev を導入済みの場合は削除を推奨
+Remove-Item -Recurse -Force "$SkillsDir\ask-jev" -ErrorAction SilentlyContinue
 ```
 
 > **Windows PowerShell を利用する場合の補足**
-> 同梱の補助スクリプト（`scripts/*.sh`）は Mac / Linux (`bash`) 中心です。PowerShell 上でスクリプトを使いたい場合は、取り込み時に自身の判断・環境に合わせて PowerShell 版を作成して利用してください（`ask-jev` には未検証の参考サンプルを [ask-jev/README.md](ask-jev/README.md) に掲載しています）。
+> 同梱の補助スクリプト（`scripts/*.sh`）は Mac / Linux (`bash`) 中心です。PowerShell 上でスクリプトを使いたい場合は、取り込み時に自身の判断・環境に合わせて PowerShell 版を作成して利用してください（`ask-decision` の未検証参考スニペットは [ask-jev/README.md](ask-jev/README.md) を参照）。
 
 ---
 
 ### Step 4. スキル別の初期設定（必要なものだけ）
 
-#### `ask-jev` を使う場合
-1. [TypeSafe Console](https://console.typesafe.ai/keys) で API キーを発行します。
-2. ローカル環境では環境変数 `TYPESAFE_API_KEY` を設定します（クラウド環境では `api.typesafe.ai` の network secret と許可ホストを設定）。
-   ```bash
-   export TYPESAFE_API_KEY="your_api_key_here"
-   ```
-3. 疎通確認（詳細は [ask-jev/README.md](ask-jev/README.md)）：
-   ```bash
-   bash "$SKILLS_DIR/ask-jev/scripts/ask-jev.sh" <<'EOF'
-   {"model":"jev-latest","state":"接続テスト","questions":{"ok":{"type":"noul","instructions":"正常に解釈できますか？"}}}
-   EOF
-   ```
+#### `ask-decision` を使う場合
+選択したプロバイダに応じて API キーと許可ホストを設定します（詳細は [ask-decision/README.md](ask-decision/README.md)）。
+- **`jev`**: `TYPESAFE_API_KEY`（[TypeSafe Console](https://console.typesafe.ai/keys)）／許可ホスト `api.typesafe.ai`
+- **`gemini`**: `GEMINI_API_KEY`（[Google AI Studio](https://aistudio.google.com/apikey)）／許可ホスト `generativelanguage.googleapis.com`
+- **`openai`**: `OPENAI_API_KEY`（[OpenAI API Keys](https://platform.openai.com/api-keys)）／許可ホスト `api.openai.com`
+
+```bash
+# 例: --provider jev の疎通確認
+export TYPESAFE_API_KEY="your_api_key_here"
+bash "$SKILLS_DIR/ask-decision/scripts/ask-decision.sh" <<'EOF'
+{"model":"jev-latest","state":"接続テスト","questions":{"ok":{"type":"noul","instructions":"正常に解釈できますか？"}}}
+EOF
+```
 
 #### `ai-dev-team` をプロジェクトへ導入する場合
 統括が最初に 1 回だけプロジェクト最適化キットを展開し、**日々の担当セッションはスキル本体ではなく展開先の `docs/team/rules.md`（約 20 行）と `scripts/team/` だけを使う**のが最も低コストです（詳細は [ai-dev-team/README.md](ai-dev-team/README.md)）。
