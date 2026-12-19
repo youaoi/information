@@ -7,11 +7,11 @@ skills_root="$repo_root/skills"
 
 usage() {
   cat <<'EOF'
-Usage: audit-skills.sh [SKILL_NAME]
+Usage: audit-skills.sh [--project] [SKILL_NAME]
 
-Runs mechanical checks across information/skills/ (or a single skill directory):
-  1. Shell syntax (bash -n) and executable bit (+x) for scripts/*.sh
-  2. Suspected secrets and local home paths (/Users/..., /home/..., C:\Users\...)
+Runs mechanical checks across information/skills/ (or .agents/skills/ with --project):
+  1. Syntax & executable bit (+x) for scripts/*.sh (bash -n) and scripts/*.py (ast.parse)
+  2. Suspected secrets and local home paths (/Users/<user>/, /home/<user>/, C:\Users\<user>\)
   3. Conflict markers and git diff --check
   4. Broken relative Markdown links outside fenced code blocks (requires python3)
   5. SKILL.md line/byte size summary compared with HEAD
@@ -23,6 +23,11 @@ EOF
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   usage
   exit 0
+fi
+
+if [[ "${1:-}" == "--project" ]]; then
+  skills_root="$repo_root/.agents/skills"
+  shift
 fi
 
 if [[ $# -gt 1 ]]; then
@@ -91,8 +96,8 @@ secret_pattern='BEGIN (RSA|EC|DSA|OPENSSH|PGP|PRIVATE) KEY|ghp_[A-Za-z0-9]{20,}|
 home_path_pattern='(/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/|C:\\Users\\[A-Za-z0-9._-]+\\)'
 
 set +e
-secret_hits="$(grep -rnE "$secret_pattern" "$target_dir" 2>/dev/null)"
-home_hits="$(grep -rnE "$home_path_pattern" "$target_dir" 2>/dev/null)"
+secret_hits="$(grep -rnE --exclude="audit-skills.sh" "$secret_pattern" "$target_dir" 2>/dev/null)"
+home_hits="$(grep -rnE --exclude="audit-skills.sh" "$home_path_pattern" "$target_dir" 2>/dev/null)"
 set -e
 
 if [[ -n "$secret_hits" ]]; then

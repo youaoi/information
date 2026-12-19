@@ -11,13 +11,14 @@ description: このリポジトリ（information）の skills/ 配下にある�
 まず同梱スクリプトを実行する（中身を読む必要はない）。
 
 ```bash
-bash .agents/skills/skill-audit/scripts/audit-skills.sh            # 全スキル
-bash .agents/skills/skill-audit/scripts/audit-skills.sh <skill名>  # 特定スキルのみ
+bash .agents/skills/skill-audit/scripts/audit-skills.sh                      # 公開 skills/ 全体
+bash .agents/skills/skill-audit/scripts/audit-skills.sh <skill名>            # 公開スキル単体
+bash .agents/skills/skill-audit/scripts/audit-skills.sh --project [skill名]  # .agents/skills/ のプロジェクトスキル
 ```
 
 自動で点検される項目:
-- `scripts/*.sh` の構文（`bash -n`）と実行権限（`+x`）
-- 秘密情報パターンおよび個人ローカルパス（`/Users/...`・`/home/...`・`C:\Users\...` 等）の混入
+- `scripts/*.sh`（`bash -n`）と `scripts/*.py`（`ast.parse`）の構文および実行権限（`+x`）
+- 秘密情報パターンおよび個人ローカルパス（`/Users/<user>/`・`/home/<user>/`・`C:\Users\<user>\` 等）の混入
 - 衝突マーカー残存と `git diff --check`
 - Markdown 内の相対リンク切れ（コードブロック外）
 - 各 `SKILL.md` の行数・バイト数と `HEAD` 差分（肥大化の早期検知）
@@ -29,7 +30,7 @@ bash .agents/skills/skill-audit/scripts/audit-skills.sh <skill名>  # 特定ス�
    - 新しく追加・変更したルールや禁止事項と食い違う旧表現（例：「更新後に連絡」「毎回承認」「中継」等）が、テンプレート・`references/`・展開スクリプト（`render-doc.sh` / `build-skill.sh` の生成文面）・`README.md` に残っていないか。
    - 行数・ファイル名・章番号・コマンド例の表記ズレがないか。
 2. **破損・実動作検証**
-   - `scripts/*.sh` を持つスキルは、一時ディレクトリ（`mktemp -d`＋`trap rm`）で全モード・全アダプタ・既存ファイル保護（`--force` なし）・異常系を実際に実行して動作を確認する（例: `build-skill.sh` のフロントマター注入やヒント除去、`render-doc.sh` のプレースホルダ置換、`ask-jev.sh` のモック HTTP 応答）。
+   - `scripts/*.sh` / `scripts/*.py` を持つスキルは、一時ディレクトリ（`mktemp -d`＋`trap rm`）で全モード・全アダプタ・既存ファイル保護（`--force` なし）・異常系を実際に実行して動作を確認する（例: `build-skill.sh` のフロントマター注入やヒント除去、`render-doc.sh` のプレースホルダ置換、`ask_decision.py` のモック HTTP 応答・`--configure` 拒否テスト）。
    - リポジトリの作業ツリーを汚さないこと。
 3. **汎用性・公開安全性**
    - 特定プロジェクト固有の語句（固有ツール・テスト名・人名・旧セッション ID・ドメイン固有語）が混ざっていないか。
