@@ -29,18 +29,32 @@
 <body>
 
   <h1>プライバシーポリシー</h1>
-  <p class="updated">最終更新: 2026年8月</p>
+  <p class="updated">最終更新: 2026年12月</p>
 
   <p>Prompt Gallery（以下「本アプリ」）は、ユーザーのプライバシーを尊重し、個人情報の取り扱いに細心の注意を払います。本ポリシーは、本アプリが取得・利用する情報とその目的を説明します。</p>
 
   <h2>収集する情報</h2>
-  <p>本アプリが収集・処理する情報は以下のとおりです。</p>
+  <p>本アプリ運営者は、本アプリを通じてユーザーの情報を収集しません。本アプリが端末内で保存・処理する情報は以下のとおりです。</p>
   <ul>
-    <li><strong>ギャラリーデータ</strong>: プロンプト本文、タグ、お気に入り、作成日時をデバイス内（SwiftData）に保存します。アカウントは作成せず、本アプリ運営者のサーバーへ送信することはありません。</li>
-    <li><strong>写真</strong>: 写真を選んだ場合、Photos から原本を削除しても残るよう、アプリ内ストレージへコピー（原寸とサムネイル）を保存します。写真は外部へ送信しません。</li>
-    <li><strong>Composer の履歴</strong>: 直近の Composer セッション（最大5件）とクリップボード履歴をデバイス内（UserDefaults）に保存します。</li>
-    <li><strong>任意の翻訳</strong>: Composer の翻訳は任意です。ご自身の OpenAI API キーを設定画面で保存し、翻訳を実行した場合のみ、翻訳対象のプロンプト本文が OpenAI へ送信されます。API キーはデバイスの Keychain に保存されます。本アプリ運営者がキーやプロンプトを受け取るサーバーはありません。</li>
+    <li><strong>ギャラリーデータ</strong>: プロンプト本文、タグ、お気に入り、作成日時をデバイス内に保存します。アカウントは作成せず、本アプリ運営者のサーバーへ送信することはありません。</li>
+    <li><strong>写真</strong>: 写真を選んだ場合、Photos から原本を削除しても残るよう、アプリ内ストレージへコピーを保存します。写真ライブラリ全体にはアクセスせず、ユーザーが選んだ写真だけを受け取ります。</li>
+    <li><strong>Composer の履歴</strong>: 直近の Composer セッションとクリップボード履歴をデバイス内に保存します。</li>
+    <li><strong>設定</strong>: 画面の設定と、AI サービスへの送信に同意したかどうかをデバイス内に保存します。</li>
+    <li><strong>API キー</strong>: 下記の AI 機能で使うキーは、デバイスの Keychain にのみ保存されます。</li>
   </ul>
+
+  <h2>AI 機能（任意）と外部への送信</h2>
+  <p>翻訳、プロンプトのまとめ、写真からのプロンプト作成、書き換えは任意の機能です。ご自身の API キーを設定画面に保存し、その機能を実行したときだけ、デバイスから直接、次の第三者サービスへデータを送信します。送信の前に、サービスごとに同意の確認を表示します。同意しない場合、データは送信されません。</p>
+  <ul>
+    <li><strong>OpenAI</strong>（翻訳、プロンプトのまとめ）: 入力したプロンプト、メモ、選んだチップの内容</li>
+    <li><strong>xAI</strong>（写真からのプロンプト作成、書き換え）: 選んだ写真（縮小した JPEG）、入力したプロンプトや指示文</li>
+  </ul>
+  <p>送信したデータの取り扱いは、各社の方針とご利用のアカウントに従います。本アプリ運営者は、送信されたデータや API キーを受け取らず、閲覧することもできません。</p>
+  <ul>
+    <li>OpenAI: <a href="https://openai.com/policies/privacy-policy/">https://openai.com/policies/privacy-policy/</a></li>
+    <li>xAI: <a href="https://x.ai/legal/privacy-policy">https://x.ai/legal/privacy-policy</a></li>
+  </ul>
+  <p>設定画面で API キーを削除すると、そのサービスへの送信の同意も取り消されます。再び使うときは、あらためて同意を確認します。</p>
 
   <h2>収集しない情報</h2>
   <ul>
@@ -50,11 +64,13 @@
   </ul>
 
   <h2>情報の共有</h2>
-  <p>本アプリは、広告や分析のためにユーザーのデータを第三者と共有・販売・提供することはありません。</p>
-  <p>任意の翻訳を実行した場合、翻訳対象のテキストは OpenAI へ送信されます。OpenAI による取り扱いは OpenAI の方針と、ご利用の OpenAI アカウントに従います。写真は翻訳リクエストに含めません。</p>
+  <p>本アプリは、広告や分析のためにユーザーのデータを第三者と共有・販売・提供することはありません。上記の AI 機能を実行したときに、ユーザー自身の操作と同意にもとづいて OpenAI または xAI へ送信される場合だけが例外です。</p>
 
   <h2>データの保存と削除</h2>
-  <p>ギャラリーデータと画像はデバイス内にのみ保存されます。API キーは設定画面から削除できます。アプリをアンインストールすると、デバイス内に保存されたデータは削除されます。</p>
+  <p>ギャラリーデータと画像はデバイス内にのみ保存されます。API キーは設定画面から削除できます。アプリをアンインストールすると、デバイス内に保存されたデータは削除されます。AI サービスに送信済みのデータは、各社の方針に従って各社が保持する場合があります。</p>
+
+  <h2>子どものプライバシー</h2>
+  <p>本アプリは、子どもの個人情報を収集しません。</p>
 
   <h2>お問い合わせ</h2>
   <p>プライバシーに関するご質問は、<a href="https://x.com/youaoi0819">Twitter</a> からお願いします。</p>
@@ -62,17 +78,32 @@
   <hr>
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: August 2026</p>
+  <p class="updated">Last updated: December 2026</p>
 
-  <p>Prompt Gallery ("the App") respects your privacy. This policy describes what information the App collects and how it is used.</p>
+  <p>Prompt Gallery ("the App") respects your privacy. This policy describes what information the App handles and how it is used.</p>
 
   <h2>Information Collected</h2>
+  <p>The developer does not collect your information through the App. The App stores and processes the following on your device.</p>
   <ul>
-    <li><strong>Gallery data</strong>: Prompt text, tags, favorites, and creation dates are stored on this device (SwiftData). The App does not create an account and does not send this data to a developer-operated server.</li>
-    <li><strong>Photos</strong>: When you choose a photo, the App saves a copy (original and thumbnail) in local storage so it remains available even if you delete the original from Photos. Photos are not uploaded.</li>
-    <li><strong>Composer history</strong>: Recent Composer sessions (up to 5) and clipboard history are stored on-device (UserDefaults).</li>
-    <li><strong>Optional translation</strong>: Composer translation is optional. If you save your own OpenAI API key in Settings and run a translation, the prompt text is sent to OpenAI. The API key is stored in this device’s Keychain. The App does not receive your key or prompt text on any developer-operated server.</li>
+    <li><strong>Gallery data</strong>: Prompt text, tags, favorites, and creation dates are stored on this device. The App does not create an account and does not send this data to a developer-operated server.</li>
+    <li><strong>Photos</strong>: When you choose a photo, the App saves a copy in local storage so it remains available even if you delete the original from Photos. The App does not access your whole photo library; it receives only the photos you pick.</li>
+    <li><strong>Composer history</strong>: Recent Composer sessions and clipboard history are stored on-device.</li>
+    <li><strong>Settings</strong>: Display settings and whether you consented to sending data to each AI service are stored on-device.</li>
+    <li><strong>API keys</strong>: The keys used for the AI features below are stored only in this device's Keychain.</li>
   </ul>
+
+  <h2>AI Features (Optional) and Data Sent Outside the App</h2>
+  <p>Translation, prompt composition, photo-to-prompt, and rewrite are optional. Only if you save your own API key in Settings and run one of these features does the App send data, directly from your device, to the third-party service below. Before sending, the App asks for your consent for each service. If you do not consent, nothing is sent.</p>
+  <ul>
+    <li><strong>OpenAI</strong> (translation, prompt composition): the prompt, memo, and chip text you entered or selected</li>
+    <li><strong>xAI</strong> (photo-to-prompt, rewrite): the photo you selected (a downsized JPEG) and the prompt or instruction you entered</li>
+  </ul>
+  <p>How the sent data is handled is governed by each provider's policies and your account with them. The developer does not receive or have access to the sent data or your API keys.</p>
+  <ul>
+    <li>OpenAI: <a href="https://openai.com/policies/privacy-policy/">https://openai.com/policies/privacy-policy/</a></li>
+    <li>xAI: <a href="https://x.ai/legal/privacy-policy">https://x.ai/legal/privacy-policy</a></li>
+  </ul>
+  <p>Deleting an API key in Settings also withdraws your consent for that service. The App asks again the next time you use it.</p>
 
   <h2>Information Not Collected</h2>
   <ul>
@@ -82,11 +113,13 @@
   </ul>
 
   <h2>Data Sharing</h2>
-  <p>The App does not share, sell, or provide your data to third parties for advertising or analytics.</p>
-  <p>If you run optional translation, the prompt text is sent to OpenAI. OpenAI’s use of that data is governed by OpenAI’s policies and your OpenAI account. Photos are not included in translation requests.</p>
+  <p>The App does not share, sell, or provide your data to third parties for advertising or analytics. The only exception is the data sent to OpenAI or xAI when you run the AI features above, based on your own action and consent.</p>
 
   <h2>Data Storage and Deletion</h2>
-  <p>Gallery data and images are stored on-device only. You can remove the API key from Settings. Uninstalling the App removes data stored on the device.</p>
+  <p>Gallery data and images are stored on-device only. You can remove the API keys from Settings. Uninstalling the App removes data stored on the device. Data already sent to an AI service may be retained by that provider under its own policies.</p>
+
+  <h2>Children's Privacy</h2>
+  <p>The App does not collect personal information from children.</p>
 
   <h2>Contact</h2>
   <p>For privacy-related inquiries, please contact on <a href="https://x.com/youaoi0819">Twitter</a>.</p>
