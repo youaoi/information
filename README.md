@@ -22,6 +22,14 @@ GitHub Pages で公開されています: https://youaoi.github.io/information/
 - [Releases](https://github.com/youaoi/playwright-mcp-dualhead/releases)
 - [npm](https://www.npmjs.com/package/playwright-mcp-dualhead)
 
+#### Godra & Godra Egg
+- Godra：エディタを使わずに、複数のworktreeでGodot 4のゲームを動かして状態を読み取り、操作できるランタイムデバッガ（CLI・MCPサーバー）
+- Godra Egg：iPhoneでGodotのゲームを動かし、Macのgodraから操作・観測できるiOSアプリ（開発中）
+- [GitHub リポジトリ（Godra）](https://github.com/youaoi/godra)
+- [使い方（日本語）](https://github.com/youaoi/godra/blob/main/README.ja.md)
+- [Releases](https://github.com/youaoi/godra/releases)
+- [npm](https://www.npmjs.com/package/@youaoi/godra)
+
 ### App
 
 #### My QR Reader
