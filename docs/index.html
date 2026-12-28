@@ -45,7 +45,7 @@
     }
     .projects {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
       gap: 24px;
     }
     .project-card {
@@ -403,6 +403,30 @@
           <a class="store-link" href="https://marketplace.visualstudio.com/items?itemName=okasy.local-terminal-actions" target="_blank" rel="noopener noreferrer">
             <span class="store-icon" aria-hidden="true">↗</span>
             VS Code Marketplaceで見る
+          </a>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="godot-title">
+      <h2 class="section-title" id="godot-title">Godotアドオン</h2>
+      <div class="projects">
+      <div class="project-card">
+        <div class="project-heading">
+          <img class="project-icon" src="product-icons/godot-android-tester-feedback.svg" alt="" aria-hidden="true">
+          <h3 class="project-name">Tester Feedback for Android</h3>
+        </div>
+        <p class="project-description">Androidのテスターが、スクリーンショットに描き込んで開発者に送れるGodot 4.7用アドオンです。</p>
+        <ul class="docs-list">
+          <li><a href="https://github.com/youaoi/godot-android-tester-feedback" class="docs-link" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a></li>
+          <li><a href="https://github.com/youaoi/godot-android-tester-feedback/blob/main/README.ja.md" class="docs-link" target="_blank" rel="noopener noreferrer">使い方（日本語）</a></li>
+          <li><a href="https://github.com/youaoi/godot-android-tester-feedback/blob/main/addons/android_tester_feedback/INSTALL.ja.md" class="docs-link" target="_blank" rel="noopener noreferrer">インストールマニュアル</a></li>
+        </ul>
+        <div class="store-area">
+          <a class="store-link" href="https://github.com/youaoi/godot-android-tester-feedback/releases" target="_blank" rel="noopener noreferrer">
+            <span class="store-icon" aria-hidden="true">↗</span>
+            Releasesを見る
           </a>
         </div>
       </div>

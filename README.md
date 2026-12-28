@@ -79,6 +79,15 @@ GitHub Pages で公開されています: https://youaoi.github.io/information/
 - [GitHub リポジトリ](https://github.com/okasy/vscode-ext-local-terminal-actions)
 - [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=okasy.local-terminal-actions)
 
+### Godotアドオン
+
+#### Tester Feedback for Android
+- Androidのテスターが、スクリーンショットに描き込んで開発者に送れるGodot 4.7用アドオン
+- [GitHub リポジトリ](https://github.com/youaoi/godot-android-tester-feedback)
+- [使い方（日本語）](https://github.com/youaoi/godot-android-tester-feedback/blob/main/README.ja.md)
+- [インストールマニュアル](https://github.com/youaoi/godot-android-tester-feedback/blob/main/addons/android_tester_feedback/INSTALL.ja.md)
+- [Releases](https://github.com/youaoi/godot-android-tester-feedback/releases)
+
 *新しいプロジェクトを追加する場合は、[CONTRIBUTING.md](CONTRIBUTING.md) をご参照ください。*
 
 ## 📁 リポジトリ構造
