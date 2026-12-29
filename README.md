@@ -87,6 +87,7 @@ GitHub Pages で公開されています: https://youaoi.github.io/information/
 - [使い方（日本語）](https://github.com/youaoi/godot-android-tester-feedback/blob/main/README.ja.md)
 - [インストールマニュアル](https://github.com/youaoi/godot-android-tester-feedback/blob/main/addons/android_tester_feedback/INSTALL.ja.md)
 - [Releases](https://github.com/youaoi/godot-android-tester-feedback/releases)
+- [Godot Asset Store](https://store.godotengine.org/asset/youaoi/tester-feedback-for-android/)
 
 *新しいプロジェクトを追加する場合は、[CONTRIBUTING.md](CONTRIBUTING.md) をご参照ください。*
 
