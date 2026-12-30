@@ -1,0 +1,14 @@
+{
+  "name": "YUKI AOI — OKASY Harbor",
+  "short_name": "YUKI AOI",
+  "description": "Designing the handoff between humans and AI agents.",
+  "lang": "ja",
+  "start_url": "/information/",
+  "scope": "/information/",
+  "display": "standalone",
+  "background_color": "#040a14",
+  "theme_color": "#040a14",
+  "icons": [
+    { "src": "/information/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
