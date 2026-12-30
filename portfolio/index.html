@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUKI AOI — Designing the handoff between humans and AI agents</title>
+<meta name="description" content="Yuki Aoi（OKASY）のポートフォリオ。AIエージェントと人間の受け渡しを設計するMCPサーバー、Godotツール、アプリ、拡張機能。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YUKI AOI — Designing the handoff between humans and AI agents">
+<meta property="og:description" content="AIエージェントと人間とゲームが集まる港で、道具を作っています。">
+<meta property="og:url" content="https://youaoi.github.io/information/">
+<meta property="og:image" content="https://youaoi.github.io/information/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='none' stroke='%2322d3ee' stroke-width='10'/><circle cx='50' cy='50' r='10' fill='%2322d3ee'/></svg>">
+<style>
+:root{
+  --bg:#040a14; --bg2:#061827; --panel:rgba(10,32,52,.62); --panel2:rgba(8,47,73,.42);
+  --line:rgba(103,232,249,.22); --line2:rgba(186,230,253,.16);
+  --text:#e6f6ff; --muted:#9fc6dc; --dim:#6f93a9;
+  --cyan:#22d3ee; --cyan2:#67e8f9; --blue:#0ea5e9; --amber:#fbbf24;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Segoe UI",Roboto,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(720px 420px at 88% -6%,rgba(34,211,238,.26),transparent 60%),radial-gradient(560px 380px at -8% 30%,rgba(14,165,233,.16),transparent 60%),linear-gradient(180deg,#040a14,#061827 62%,#07304a)}
+.chart{position:absolute;inset:0;background:linear-gradient(rgba(103,232,249,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(103,232,249,.06) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 96%);mask-image:linear-gradient(180deg,#000 55%,transparent 96%)}
+.hero .wrap{position:relative;z-index:2;padding-top:26px;padding-bottom:118px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--cyan2)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}
+.blink{animation:blinkdot 1.1s steps(1) infinite}
+@keyframes blinkdot{0%,55%{opacity:1}56%,100%{opacity:.15}}
+.beacon{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(34,211,238,.55);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,211,238,.5)}70%{box-shadow:0 0 0 12px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+.topnav{display:flex;gap:20px}
+.topnav a{text-decoration:none;color:var(--muted)}
+.topnav a:hover{color:var(--cyan2)}
+.eyebrow{margin-top:64px;font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--cyan2)}
+h1{font-family:var(--mono);font-size:clamp(52px,11vw,104px);line-height:.96;letter-spacing:-.035em;font-weight:900;margin:14px 0 8px}
+h1 .dot{color:var(--cyan);text-shadow:0 0 28px rgba(34,211,238,.65)}
+.role{font-family:var(--mono);font-size:13px;letter-spacing:.16em;color:var(--muted)}
+.tagline{margin-top:34px;font-size:clamp(24px,4.6vw,40px);line-height:1.28;font-weight:800;letter-spacing:-.01em;max-width:820px}
+.tagline em{font-style:normal;color:var(--cyan2)}
+.tagline-jp{margin-top:14px;color:var(--muted);font-size:16px;max-width:640px}
+.term{margin-top:28px;display:inline-block;font-family:var(--mono);font-size:13px;color:#a5f3fc;background:rgba(2,12,22,.6);border:1px solid var(--line);border-radius:9px;padding:10px 14px}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--cyan);vertical-align:-2px;margin-left:3px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px;border:1px solid var(--line);transition:transform .18s,box-shadow .18s,background .18s}
+.btn.primary{background:var(--cyan);color:#03222e;border-color:var(--cyan)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(34,211,238,.35)}
+.btn.ghost{color:var(--text);background:rgba(8,47,73,.35)}
+.btn.ghost:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.stats{margin-top:52px;display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.stat{padding:16px 26px 16px 0;margin-right:26px}
+.stat b{display:block;font-family:var(--mono);font-size:26px;line-height:1.1}
+.stat span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim)}
+.waves{position:absolute;left:0;right:0;bottom:-2px;height:96px;z-index:1;pointer-events:none}
+.waves canvas{width:100%;height:100%;display:block}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.coord{position:absolute;right:22px;bottom:16px;z-index:2;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:#bae6fd;opacity:.8}
+
+/* ---------- sections ---------- */
+section{padding:76px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.sec-no{font-family:var(--mono);color:var(--cyan);font-size:13px;letter-spacing:.2em}
+h2{font-family:var(--mono);font-size:clamp(26px,4.4vw,38px);letter-spacing:-.02em}
+.sec-sub{color:var(--muted);margin-bottom:34px;max-width:680px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* featured */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px}
+.feat{position:relative;background:linear-gradient(165deg,var(--panel),rgba(4,18,32,.85));border:1px solid var(--line);border-radius:20px;padding:28px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.feat:hover{transform:translateY(-5px);border-color:rgba(103,232,249,.6);box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 0 1px rgba(103,232,249,.15)}
+.feat .no{position:absolute;top:10px;right:18px;font-family:var(--mono);font-size:64px;font-weight:900;color:rgba(103,232,249,.12);line-height:1}
+.feat .verb{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;color:var(--amber)}
+.feat img:not(.link-icon){width:72px;height:72px;border-radius:16px;object-fit:contain;padding:9px;margin:18px 0 16px;background:linear-gradient(145deg,#eef8fd,#cdeaf8);box-shadow:inset 0 0 0 1px rgba(103,232,249,.35)}
+.feat h3{font-size:21px;line-height:1.3;overflow-wrap:anywhere}
+.feat p{color:var(--muted);font-size:14.5px;margin:10px 0 20px}
+.links{display:flex;flex-wrap:wrap;gap:9px}
+.pill .link-icon,.btn .link-icon{width:13px;height:13px;min-width:13px;max-width:13px;min-height:13px;max-height:13px;object-fit:contain;flex:0 0 13px;opacity:.92;padding:0;margin:0;background:none;border-radius:0;box-shadow:none}
+.btn .link-icon{width:15px;height:15px;min-width:15px;max-width:15px;min-height:15px;max-height:15px;flex-basis:15px}
+.pill.sub .link-icon.mono,.btn.ghost .link-icon.mono{filter:brightness(0) invert(1);opacity:.85}
+.pill{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:13.5px;font-weight:700;padding:9px 15px;border-radius:999px;background:var(--cyan);color:#03222e;transition:transform .15s,box-shadow .15s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(34,211,238,.3)}
+.pill.sub{background:transparent;color:var(--cyan2);border:1px solid var(--line);font-weight:600}
+.pill.sub:hover{border-color:var(--cyan);box-shadow:none}
+
+/* all works */
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+.chip{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:var(--muted);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:8px 16px;cursor:pointer;transition:all .15s}
+.chip:hover{color:var(--text);border-color:var(--cyan)}
+.chip[aria-pressed="true"]{background:var(--cyan);color:#03222e;border-color:var(--cyan);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:18px}
+.card{background:var(--panel2);border:1px solid var(--line2);border-radius:18px;padding:24px;display:flex;flex-direction:column;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:rgba(103,232,249,.5)}
+.card.hide{display:none}
+.card-head{display:flex;align-items:center;gap:15px;margin-bottom:14px}
+.card img.photo:not(.link-icon){object-fit:cover;padding:0}
+.card img:not(.link-icon){width:56px;height:56px;border-radius:13px;object-fit:contain;padding:7px;background:linear-gradient(145deg,#eef8fd,#cdeaf8);box-shadow:inset 0 0 0 1px rgba(103,232,249,.35);flex:0 0 56px}
+.card h3{font-size:17.5px;line-height:1.3;overflow-wrap:anywhere}
+.cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--cyan2)}
+.card p{color:var(--muted);font-size:14px;flex:1}
+.card .links{margin-top:18px}
+.doclinks{margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;gap:14px}
+.doclinks a{font-size:12.5px;color:var(--dim);text-decoration:none}
+.doclinks a:hover{color:var(--cyan2);text-decoration:underline}
+
+
+/* ===== v23: unified product cards ===== */
+.feat-grid{grid-auto-rows:1fr}
+.feat{display:flex;flex-direction:column;height:100%}
+.feat p{flex:1}
+.feat .links{margin-top:auto}
+.grid{grid-auto-rows:1fr}
+.card{height:100%}
+.card-head{align-items:flex-start}
+.card img:not(.link-icon){width:52px;height:52px;flex-basis:52px}
+.card h3{min-height:2.6em;display:flex;align-items:center}
+.cat{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.status{font-size:9.5px;letter-spacing:.14em;padding:2px 7px;border-radius:99px;border:1px solid}
+.status.live{color:#4ade80;border-color:rgba(74,222,128,.45)}
+.status.soon{color:var(--amber);border-color:rgba(251,191,36,.5)}
+.card>p.role{flex:none;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--cyan2)}
+.card .links{margin-top:auto;padding-top:18px}
+.pill.soon{background:transparent;color:var(--amber);border:1px dashed rgba(251,191,36,.55);cursor:default}
+.doclinks{min-height:32px;align-items:center}
+.doclinks.empty{border-top-style:dashed;opacity:.5}
+
+
+/* v33: icon areas stay fixed even if image fails */
+.result img:not(.link-icon),.res-item img:not(.link-icon){box-sizing:border-box;aspect-ratio:1/1;min-width:52px;max-width:52px;min-height:52px;max-height:52px;flex:0 0 52px}
+.res-item.top img:not(.link-icon){min-width:66px;max-width:66px;min-height:66px;max-height:66px;flex-basis:66px}
+.card img:not(.link-icon){box-sizing:border-box;aspect-ratio:1/1;min-width:52px;max-width:52px;min-height:52px;max-height:52px}
+.feat img:not(.link-icon){box-sizing:border-box;aspect-ratio:1/1;min-width:72px;max-width:72px;min-height:72px;max-height:72px}
+img.broken{object-fit:contain}
+
+/* footer */
+footer{margin-top:90px;border-top:1px solid var(--line2);background:linear-gradient(180deg,transparent,rgba(6,24,39,.8))}
+.foot{padding:52px 0 44px;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-end}
+.foot .big{font-family:var(--mono);font-size:clamp(28px,5vw,44px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.foot .big span{color:var(--cyan)}
+.foot p{color:var(--muted);margin-top:10px;font-size:14.5px}
+.foot-links{display:flex;gap:12px;flex-wrap:wrap}
+.copy{padding:18px 0 30px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--dim)}
+
+@media (max-width:640px){
+  .topnav{display:none}
+  .hero .wrap{padding-bottom:104px}
+  .eyebrow{margin-top:44px}
+  section{padding-top:56px}
+  .stat{padding-right:16px;margin-right:16px}
+}
+
+/* ===== v5: garigari motion ===== */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--amber));z-index:99;box-shadow:0 0 12px rgba(34,211,238,.7)}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.85}
+.beam{position:absolute;top:-30%;right:-12%;width:70vw;height:70vw;z-index:1;pointer-events:none;background:conic-gradient(from 200deg at 50% 50%,transparent 0deg,rgba(103,232,249,.14) 18deg,transparent 36deg);border-radius:50%;animation:sweep 9s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-16deg)}to{transform:rotate(22deg)}}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.console{position:relative;background:rgba(3,16,28,.78);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(8px);box-shadow:0 24px 60px rgba(0,0,0,.5);transform:rotate(1.2deg)}
+.console:hover{transform:rotate(0)}
+.console{transition:transform .35s}
+.console-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--cyan2);margin-bottom:14px}
+.swipe-zone{position:relative;height:190px;perspective:800px}
+.swipe-card{position:absolute;inset:0;background:linear-gradient(160deg,#0b2f47,#062033);border:1px solid rgba(103,232,249,.45);border-radius:16px;padding:22px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.swipe-card:active{cursor:grabbing}
+.swipe-card .from{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--amber)}
+.swipe-card .q{font-size:21px;font-weight:800;line-height:1.45;margin-top:10px}
+.swipe-card .hint{position:absolute;left:22px;bottom:16px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.stamp{position:absolute;top:16px;font-family:var(--mono);font-weight:900;font-size:15px;letter-spacing:.12em;padding:4px 10px;border:3px solid;border-radius:8px;opacity:0;transform:rotate(-10deg)}
+.stamp.yes{right:16px;color:#4ade80;border-color:#4ade80}
+.stamp.no{left:16px;color:#fb7185;border-color:#fb7185;transform:rotate(10deg)}
+.swipe-btns{display:flex;gap:12px;margin-top:16px}
+.swipe-btns button{flex:1;font-family:var(--mono);font-weight:800;font-size:14px;padding:13px;border-radius:12px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.swipe-btns button:hover{transform:translateY(-2px)}
+.btn-no{background:transparent;color:#fb7185;border:1px solid rgba(251,113,133,.55)}
+.btn-yes{background:#4ade80;color:#052e16;border:1px solid #4ade80}
+.btn-yes:hover{box-shadow:0 10px 26px rgba(74,222,128,.35)}
+.log{margin-top:16px;font-family:var(--mono);font-size:11.5px;line-height:1.8;color:#7dd3fc;background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;height:104px;overflow:hidden}
+.log .ok{color:#4ade80}.log .warn{color:var(--amber)}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(6,24,39,.7);padding:13px 0;transform:rotate(-.6deg) scale(1.02)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marq 26s linear infinite;font-family:var(--mono);font-weight:800;letter-spacing:.14em;font-size:14px;color:var(--cyan2);white-space:nowrap}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.feat,.card{transform-style:preserve-3d;will-change:transform}
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(103,232,249,.16),transparent 55%);opacity:0;transition:opacity .25s}
+.feat:hover .glare,.card:hover .glare{opacity:1}
+.card{position:relative;overflow:hidden}
+.card.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(14px)}}
+h1 .ch{display:inline-block;animation:rise .7s cubic-bezier(.2,1.3,.3,1) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes rise{from{opacity:0;transform:translateY(46px) rotate(4deg)}}
+.sec-head h2{background:linear-gradient(90deg,var(--text),var(--cyan2),var(--text));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+
+
+.qdots{display:flex;gap:6px;margin-bottom:12px}
+.qdots i{flex:1;height:4px;border-radius:99px;background:rgba(103,232,249,.18);transition:background .3s}
+.qdots i.on{background:var(--cyan);box-shadow:0 0 10px rgba(34,211,238,.7)}
+.result{display:none;position:relative;background:linear-gradient(160deg,#0a3a2a,#062033);border:1px solid rgba(74,222,128,.55);border-radius:16px;padding:20px;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.result.show{display:block}
+.result .from{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:#4ade80}
+.result-main{display:flex;gap:16px;align-items:center;margin-top:14px}
+.result img:not(.link-icon){width:64px;height:64px;border-radius:14px;object-fit:contain;padding:7px;background:linear-gradient(145deg,#eef8fd,#cdeaf8);flex:0 0 64px}
+.result img.photo:not(.link-icon){object-fit:cover;padding:0}
+.result h3{font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+.result p{color:var(--muted);font-size:13.5px;margin-top:4px}
+.result .why{margin-top:12px;font-size:13px;color:#bbf7d0}
+.result .links{margin-top:14px}
+#btnRestart{display:none;background:transparent;color:var(--cyan2);border:1px solid var(--line)}
+
+
+/* v7: console is a section, not a card */
+.console{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;backdrop-filter:none;transform:none;padding:22px 2px}
+.console:hover{transform:none}
+.log{background:transparent;border:0;border-top:1px dashed var(--line2);border-radius:0;padding:12px 2px 0}
+
+
+/* v8: akinator tree + multiple results */
+.res-item{display:flex;gap:14px;align-items:center;padding:13px 0;border-top:1px dashed rgba(74,222,128,.35)}
+.res-item:first-of-type{border-top:0}
+.res-item img:not(.link-icon){width:52px;height:52px;flex-basis:52px}
+.res-item.top img:not(.link-icon){width:66px;height:66px;flex-basis:66px}
+.res-item h3{font-size:16px}
+.res-item.top h3{font-size:19px}
+.res-item a{margin-left:auto;flex:0 0 auto}
+.rank{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#4ade80}
+
+
+/* v9: decision-card wash (from swipe-decision-cards-mcp src/web/styles.css) */
+.wash{position:absolute;inset:0;border-radius:inherit;display:grid;place-items:center;opacity:0;pointer-events:none;z-index:2}
+.wash::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--tone);opacity:calc(var(--p,0)*.6);transition:opacity .12s}
+.wash.yes{--tone:#129e68}.wash.no{--tone:#f3485b}
+.wash.armed::before{opacity:.78}
+.wash-body{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;translate:var(--shift-x,0) 0;scale:.86;transition:scale .12s ease}
+.wash.armed .wash-body{scale:1}
+.wash-icon{display:grid;place-items:center;width:72px;height:72px;border:3px solid var(--tone);border-radius:50%;background:#fff;color:var(--tone);box-shadow:0 6px 18px rgb(0 0 0/.28);font-size:34px;font-weight:900}
+.wash strong{font-size:34px;font-weight:800;letter-spacing:.08em;color:#fff;text-shadow:0 3px 10px rgb(0 0 0/.35)}
+.stamp{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<header class="hero">
+  <div class="chart"></div>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span class="beacon"></span>YUKI AOI&nbsp;<span style="color:var(--dim)">— by OKASY</span></div>
+      <nav class="topnav">
+        <a href="#featured">FEATURED</a>
+        <a href="#works">WORKS</a>
+        <a href="https://github.com/youaoi">GITHUB ↗</a>
+        <a href="https://x.com/youaoi0819">X ↗</a>
+      </nav>
+    </div>
+
+    <div class="hero-grid"><div>
+    <p class="eyebrow">⚓ OKASY HARBOR — SIGNAL ONLINE</p>
+    <h1>YUKI AOI<span class="dot">.</span></h1>
+    <p class="role">PRODUCT MANAGER / ENGINEER MANAGER — 青井裕紀</p>
+
+    <p class="tagline">Designing the <em>handoff</em> between humans and AI agents.</p>
+    <p class="tagline-jp">AIエージェントと人間とゲームが集まる港で、道具を作っています。AIが質問し、人が答え、必要な場面だけ人が引き継ぐ——その受け渡しを設計し、あなたのコアバリューを発揮させます。</p>
+
+    <div class="term">$ whoami → indie builder, shipping MCP servers &amp; game tools<span class="cursor"></span></div>
+
+    <div class="cta">
+      <a class="btn primary" href="#featured">Featured Works ↓</a>
+      <a class="btn ghost" href="https://github.com/youaoi">GitHub ↗</a>
+      <a class="btn ghost" href="https://x.com/youaoi0819">X / @youaoi0819 ↗</a>
+    </div>
+
+
+    </div>
+    <div class="console" aria-label="スワイプ回答デモ">
+      <div class="console-head"><span>⚓ HANDOFF CONSOLE</span><span>FIND YOUR TOOL</span></div>
+      <div class="qdots" id="qdots"><i class="on"></i><i></i><i></i></div>
+      <div class="swipe-zone" id="swipeZone">
+        <div class="swipe-card" id="swipeCard">
+          <div class="wash yes" id="washYes"><div class="wash-body"><span class="wash-icon">✓</span><strong>YES</strong></div></div>
+          <div class="wash no" id="washNo"><div class="wash-body"><span class="wash-icon">✕</span><strong>NO</strong></div></div>
+          <p class="from">🤖 AGENT → HUMAN</p>
+          <p class="q" id="swipeQ">あなたは開発をする人？</p>
+          <p class="hint">答えるたびに質問が変わるよ。おすすめを探してくる</p>
+        </div>
+      </div>
+
+      <div class="result" id="result" aria-live="polite">
+        <p class="from">🤖 AGENT → FOUND IT!</p>
+        <div id="resList"></div>
+        <p class="why" id="resWhy"></p>
+      </div>
+      <div class="swipe-btns">
+        <button class="btn-no" id="btnNo" type="button">✕ NO</button>
+        <button class="btn-yes" id="btnYes" type="button">✓ YES</button>
+        <button id="btnRestart" type="button">↻ もう一度探す</button>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+    </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>16</b><span>PRODUCTS</span></div>
+      <div class="stat"><b>4</b><span>MCP SERVERS</span></div>
+      <div class="stat"><b>5</b><span>PLATFORMS</span></div>
+      <div class="stat"><b>JP</b><span>BASED IN JAPAN</span></div>
+    </div>
+  </div>
+  <div class="waves" aria-hidden="true"><canvas id="waveCanvas"></canvas></div>
+  <div class="coord">SIGNAL ●●●○○ / PORT 443</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marq"></div></div>
+<main class="wrap">
+
+  <section id="featured">
+    <div class="sec-head reveal"><span class="sec-no">01 /</span><h2>FEATURED</h2></div>
+    <p class="sec-sub reveal">人とAIの受け渡しを設計する、3つのMCPサーバー。AIが聞く、人が引き継ぐ、AIが観る。</p>
+    <div class="feat-grid">
+
+      <article class="feat reveal"><div class="glare"></div>
+        <div class="no">01</div>
+        <p class="verb">ASK — AIが聞く</p>
+        <img src="https://youaoi.github.io/information/product-icons/swipe-decision-cards-mcp.svg" alt="swipe-decision-cards-mcp アイコン">
+        <h3>swipe-decision-cards-mcp</h3>
+        <p>AIエージェントからの質問をカードにためて、スマートフォンでスワイプして回答できるMCPサーバー。エージェントの「確認待ち」を、指一本の判断に変える。</p>
+        <div class="links">
+          <a class="pill" href="https://github.com/youaoi/swipe-decision-cards-mcp">GitHub ↗</a>
+          <a class="pill sub" href="https://www.npmjs.com/package/swipe-decision-cards-mcp">npm ↗</a>
+          <a class="pill sub" href="https://github.com/youaoi/swipe-decision-cards-mcp/blob/main/README.ja.md">使い方</a>
+        </div>
+      </article>
+
+      <article class="feat reveal"><div class="glare"></div>
+        <div class="no">02</div>
+        <p class="verb">TAKE OVER — 人が引き継ぐ</p>
+        <img src="https://youaoi.github.io/information/product-icons/playwright-mcp-dualhead.svg" alt="playwright-mcp-dualhead アイコン">
+        <h3>playwright-mcp-dualhead</h3>
+        <p>普段はAIがheadlessブラウザを操作し、ログインや2FAなど人が必要な場面だけを手元の画面やスマートフォンに引き継ぐPlaywright MCPサーバー。</p>
+        <div class="links">
+          <a class="pill" href="https://github.com/youaoi/playwright-mcp-dualhead">GitHub ↗</a>
+          <a class="pill sub" href="https://www.npmjs.com/package/playwright-mcp-dualhead">npm ↗</a>
+          <a class="pill sub" href="https://github.com/youaoi/playwright-mcp-dualhead/blob/main/README.ja.md">使い方</a>
+        </div>
+      </article>
+
+      <article class="feat reveal"><div class="glare"></div>
+        <div class="no">03</div>
+        <p class="verb">OBSERVE — AIが観る</p>
+        <img src="https://youaoi.github.io/information/product-icons/godra.svg" alt="Godra アイコン">
+        <h3>Godra &amp; Godra Egg</h3>
+        <p>エディタを使わず、複数のworktreeでGodot 4のゲームを動かして状態を読み取り、操作できるランタイムデバッガ（CLI・MCP）。EggはiPhoneでゲームを動かし、Macから観測できるiOSアプリ（開発中）。</p>
+        <div class="links">
+          <a class="pill" href="https://github.com/youaoi/godra">GitHub ↗</a>
+          <a class="pill sub" href="https://www.npmjs.com/package/@youaoi/godra">npm ↗</a>
+          <a class="pill sub" href="https://github.com/youaoi/godra/blob/main/README.ja.md">使い方</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="sec-head reveal"><span class="sec-no">02 /</span><h2>ALL WORKS</h2></div>
+    <p class="sec-sub reveal">アプリ、拡張機能、Godotアドオンまで。ゲーム作品も含めて全部で16プロダクト、港に停泊中。</p>
+
+    <div class="filters" role="group" aria-label="カテゴリで絞り込む">
+      <button class="chip" data-filter="all" aria-pressed="true">ALL</button>
+      <button class="chip" data-filter="game" aria-pressed="false">GAME</button>
+      <button class="chip" data-filter="mcp" aria-pressed="false">MCP</button>
+      <button class="chip" data-filter="app" aria-pressed="false">APP</button>
+      <button class="chip" data-filter="chrome" aria-pressed="false">CHROME</button>
+      <button class="chip" data-filter="vscode" aria-pressed="false">VS CODE</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="card reveal" data-cat="game"><div class="glare"></div>
+        <div class="card-head"><img class="photo" src="icons/wolf-flow.png" alt="WOLF-FLOW アイコン"><div><p class="cat">GAME — STEAM <span class="status live">● LIVE</span></p><h3>WOLF-FLOW</h3></div></div>
+        <p>新感覚コマンドバトル人狼ゲーム。「行動こそが、キミの真実だ。」</p><p class="role">担当：ゲームメカニクス／インフラ保守／サーバーサイド開発</p>
+        <div class="links"><a class="pill" href="https://store.steampowered.com/app/3965470/WOLFFLOW/?l=japanese">Steam ↗</a><a class="pill sub" href="https://wolfflow.wlfproject.com/">公式サイト ↗</a></div>
+        <div class="doclinks"><a href="https://x.com/wolfflow_jp">X / @wolfflow_jp</a><a href="https://www.instagram.com/wolfflow_jp/">Instagram</a></div>
+      </article>
+
+      <article class="card reveal" data-cat="game"><div class="glare"></div>
+        <div class="card-head"><img src="icons/rpg-cobo.svg" alt="RPG-Cobo アイコン"><div><p class="cat">GAME — TOOL <span class="status live">● LIVE</span></p><h3>RPG-Cobo</h3></div></div>
+        <p>無料で始められる、RPG開発の次世代ツール。</p><p class="role">担当：マップジェネレーター（村・街・城）</p>
+        <div class="links"><a class="pill" href="https://rpg-cobo.com/ja/">公式サイト ↗</a><a class="pill sub" href="https://x.com/RPG_Cobo">X / @RPG_Cobo ↗</a></div>
+      <div class="doclinks empty" aria-hidden="true"></div>
+      </article>
+
+      <article class="card reveal" data-cat="mcp"><div class="glare"></div>
+        <div class="card-head"><img src="https://youaoi.github.io/information/product-icons/swipe-decision-cards-mcp.svg" alt=""><div><p class="cat">MCP — SERVER <span class="status live">● LIVE</span></p><h3>swipe-decision-cards-mcp</h3></div></div>
+        <p>AIエージェントからの質問をカードにためて、スマートフォンでスワイプして回答できるMCPサーバーです。</p>
+        <div class="links"><a class="pill" href="https://github.com/youaoi/swipe-decision-cards-mcp">GitHub ↗</a><a class="pill sub" href="https://www.npmjs.com/package/swipe-decision-cards-mcp">npm ↗</a></div>
+        <div class="doclinks"><a href="https://github.com/youaoi/swipe-decision-cards-mcp/blob/main/README.ja.md">使い方（日本語）</a><a href="https://github.com/youaoi/swipe-decision-cards-mcp/releases">Releases</a></div>
+      </article>
+
+      <article class="card reveal" data-cat="mcp"><div class="glare"></div>
+        <div class="card-head"><img src="https://youaoi.github.io/information/product-icons/playwright-mcp-dualhead.svg" alt=""><div><p class="cat">MCP — SERVER <span class="status live">● LIVE</span></p><h3>playwright-mcp-dualhead</h3></div></div>
+        <p>普段はAIがheadlessブラウザを操作し、ログインや2FAなど人が必要な場面だけを引き継ぐPlaywright MCPサーバーです。</p>
+        <div class="links"><a class="pill" href="https://github.com/youaoi/playwright-mcp-dualhead">GitHub ↗</a><a class="pill sub" href="https://www.npmjs.com/package/playwright-mcp-dualhead">npm ↗</a></div>
+        <div class="doclinks"><a href="https://github.com/youaoi/playwright-mcp-dualhead/blob/main/README.ja.md">使い方（日本語）</a><a href="https://github.com/youaoi/playwright-mcp-dualhead/releases">Releases</a></div>
+      </article>
+
+      <article class="card reveal" data-cat="mcp"><div class="glare"></div>
+        <div class="card-head"><img src="https://youaoi.github.io/information/product-icons/godra.svg" alt=""><div><p class="cat">MCP — GODOT <span class="status live">● LIVE</span></p><h3>Godra &amp; Godra Egg</h3></div></div>
+        <p>複数のworktreeでGodot 4のゲームを動かして状態を読み取り、操作できるランタイムデバッガ（CLI・MCPサーバー）。</p>
+        <div class="links"><a class="pill" href="https://github.com/youaoi/godra">GitHub ↗</a><a class="pill sub" href="https://www.npmjs.com/package/@youaoi/godra">npm ↗</a></div>
+        <div class="doclinks"><a href="https://github.com/youaoi/godra/blob/main/README.ja.md">使い方（日本語）</a><a href="https://github.com/youaoi/godra/releases">Releases</a></div>
+      </article>
+
+      <article class="card reveal" data-cat="mcp"><div class="glare"></div>
+        <div class="card-head"><img src="icons/minatto.svg" alt=""><div><p class="cat">MCP — HUB <span class="status soon">◐ COMING SOON</span></p><h3>MiNATTO</h3></div></div>
+        <p>Agentの喋る港。エージェント同士が非同期に話せるAI HUB。</p>
+        <div class="links"><span class="pill soon">公開準備中</span></div>
+      <div class="doclinks empty" aria-hidden="true"></div>
+      </article>
+
+      <article class="card reveal" data-cat="game"><div class="glare"></div>
+        <div class="card-head"><img src="icons/assets-box.svg" alt=""><div><p class="cat">GAME — ASSETS <span class="status soon">◐ COMING SOON</span></p><h3>assets-box</h3></div></div>
+        <p>ボードゲームアプリ「おもちゃ箱」の自作素材の保管庫。木のおもちゃ165体など、素材の正本と量産の作業場。</p>
+        <div class="links"><span class="pill soon">公開準備中</span></div>
+      <div class="doclinks empty" aria-hidden="true"></div>
+      </article>
+
+      <article class="card reveal" data-cat="app"><div class="glare"></div>
+        <div class="card-head"><img src="https://youaoi.github.io/information/product-icons/myqrreader.png" alt=""><div><p class="cat">APP — iOS <span class="status live">● LIVE</span></p><h3>My QR Reader</h3></div></div>
+        <p>QRコードをすばやく読み取れるiOSアプリです。</p>
+        <div class="links"><a class="pill" href="https://apps.apple.com/jp/app/my-qr-reader/id6761052527">App Store ↗</a></div>
+        <div class="doclinks"><a href="https://youaoi.github.io/information/myqrreader/privacy.html">プライバシーポリシー</a><a href="https://youaoi.github.io/information/myqrreader/support.html">サポート</a></div>
+      </article>
+
+      <article class="card reveal" data-cat="app"><div class="glare"></div>
+        <div class="card-head"><img src="https://youaoi.github.io/information/product-icons/promptgallery.png" alt=""><div><p class="cat">APP — iOS <span class="status live">● LIVE</span></p><h3>Prompt Gallery</h3></div></div>
+        <p>AIプロンプトを見つけて整理できるiOSアプリです。</p>
+        <div class="links"><a class="pill" href="https://youaoi.github.io/information/promptgallery/support.html">詳細 ↗</a></div>
+        <div class="doclinks"><a href="https://youaoi.github.io/information/promptgallery/privacy.html">プライバシーポリシー</a><a href="https://youaoi.github.io/information/promptgallery/support.html">サポート</a></div>
+      </article>
+
+      <article class="card reveal" data-cat="app"><div class="glare"></div>
+        <div class="card-head"><img src="https://youaoi.github.io/information/product-icons/gee-movie-explorer.png" alt=""><div><p class="cat">APP — iOS <span class="status live">● LIVE</span></p><h3>Gee Movie Explorer</h3></div></div>
+        <p>Webページで選択した動画を端末に保存し、オフラインで再生できるiOSアプリです。</p>
+        <div class="links"><a class="pill" href="https://youaoi.github.io/information/gee-movie-explorer/support.html">詳細 ↗</a></div>
+        <div class="doclinks"><a href="https://youaoi.github.io/information/gee-movie-explorer/privacy.html">プライバシーポリシー</a><a href="https://youaoi.github.io/information/gee-movie-explorer/support.html">サポート</a><a href="https://youaoi.github.io/information/gee-movie-explorer/demo.html">審査用デモ</a></div>
+      </article>
+
+      <article class="card reveal" data-cat="app"><div class="glare"></div>
+        <div class="card-head"><img src="https://youaoi.github.io/information/product-icons/hostcassettes.png" alt=""><div><p class="cat">APP — macOS <span class="status live">● LIVE</span></p><h3>Host Cassettes</h3></div></div>
+        <p>macOS向けのhostsファイルマネージャー。hostsの編集・同期・切り替えをGUIで管理できます。</p>
+        <div class="links"><a class="pill" href="https://github.com/youaoi/hostcassettes">GitHub ↗</a><a class="pill sub" href="https://github.com/youaoi/hostcassettes/releases">ダウンロード ↗</a></div>
+      <div class="doclinks empty" aria-hidden="true"></div>
+      </article>
+
+      <article class="card reveal" data-cat="chrome"><div class="glare"></div>
+        <div class="card-head"><img src="https://youaoi.github.io/information/product-icons/gmail-unread-tracker.svg" alt=""><div><p class="cat">CHROME — EXTENSION <span class="status live">● LIVE</span></p><h3>Gmail Unread Tracker</h3></div></div>
+        <p>ログイン済みのGmailアカウントの未読メール件数を表示するChrome拡張機能です。</p>
+        <div class="links"><a class="pill" href="https://chromewebstore.google.com/detail/jlmecjjomdibffdlidbgkdnnickphlie">Chrome Web Store ↗</a></div>
+        <div class="doclinks"><a href="https://youaoi.github.io/information/gmail-unread-tracker/privacy.html">プライバシーポリシー</a><a href="https://youaoi.github.io/information/gmail-unread-tracker/support.html">サポート</a></div>
+      </article>
+
+      <article class="card reveal" data-cat="chrome"><div class="glare"></div>
+        <div class="card-head"><img src="https://youaoi.github.io/information/product-icons/url-switcher-for-developer.svg" alt=""><div><p class="cat">CHROME — EXTENSION <span class="status live">● LIVE</span></p><h3>URL Switcher for Developer</h3></div></div>
+        <p>登録した本番・開発・ローカルなどの環境URLを切り替えられるChrome拡張機能です。</p>
+        <div class="links"><a class="pill" href="https://chromewebstore.google.com/detail/binkjcibekcnomlpfkbimlejdolahona">Chrome Web Store ↗</a></div>
+        <div class="doclinks"><a href="https://youaoi.github.io/information/url-switcher-for-developer/privacy.html">プライバシーポリシー</a><a href="https://youaoi.github.io/information/url-switcher-for-developer/support.html">サポート</a></div>
+      </article>
+
+      <article class="card reveal" data-cat="vscode"><div class="glare"></div>
+        <div class="card-head"><img src="https://youaoi.github.io/information/product-icons/sakana-fugu-for-vscode.png" alt=""><div><p class="cat">VS CODE — EXTENSION <span class="status live">● LIVE</span></p><h3>Sakana Fugu for VS Code</h3></div></div>
+        <p>sakana.aiのfugu・fugu-ultraをVS Codeのチャットモデルとして利用できる拡張です。</p>
+        <div class="links"><a class="pill" href="https://marketplace.visualstudio.com/items?itemName=okasy.sakana-fugu-for-vscode">Marketplace ↗</a><a class="pill sub" href="https://github.com/youaoi/sakana-fugu-for-vscode">GitHub ↗</a></div>
+      <div class="doclinks empty" aria-hidden="true"></div>
+      </article>
+
+      <article class="card reveal" data-cat="vscode"><div class="glare"></div>
+        <div class="card-head"><img src="https://youaoi.github.io/information/product-icons/terminal-actions.png" alt=""><div><p class="cat">VS CODE — EXTENSION <span class="status live">● LIVE</span></p><h3>Terminal Actions</h3></div></div>
+        <p>サイドバーからワンクリックでターミナルコマンドを実行できるVS Code拡張です。</p>
+        <div class="links"><a class="pill" href="https://marketplace.visualstudio.com/items?itemName=okasy.local-terminal-actions">Marketplace ↗</a><a class="pill sub" href="https://github.com/okasy/vscode-ext-local-terminal-actions">GitHub ↗</a></div>
+        <div class="doclinks"><a href="https://marketplace.visualstudio.com/publishers/okasy">okasyのMarketplace掲載一覧</a></div>
+      </article>
+
+      <article class="card reveal" data-cat="game"><div class="glare"></div>
+        <div class="card-head"><img src="https://youaoi.github.io/information/product-icons/godot-android-tester-feedback.svg" alt=""><div><p class="cat">GAME — GODOT ADDON <span class="status live">● LIVE</span></p><h3>Tester Feedback for Android</h3></div></div>
+        <p>Androidのテスターが、スクリーンショットに描き込んで開発者に送れるGodot 4.7用アドオンです。</p>
+        <div class="links"><a class="pill" href="https://store.godotengine.org/asset/youaoi/tester-feedback-for-android/">Godot Asset Store ↗</a><a class="pill sub" href="https://github.com/youaoi/godot-android-tester-feedback">GitHub ↗</a></div>
+        <div class="doclinks"><a href="https://github.com/youaoi/godot-android-tester-feedback/blob/main/README.ja.md">使い方（日本語）</a><a href="https://github.com/youaoi/godot-android-tester-feedback/blob/main/addons/android_tester_feedback/INSTALL.ja.md">インストールマニュアル</a><a href="https://github.com/youaoi/godot-android-tester-feedback/releases">Releases</a></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <p class="big">See you at the harbor<span>.</span></p>
+        <p>作ったものへの感想、コラボの相談はGitHubかXへどうぞ。</p>
+      </div>
+      <div class="foot-links">
+        <a class="btn primary" href="https://github.com/youaoi">GitHub ↗</a>
+        <a class="btn ghost" href="https://x.com/youaoi0819">X ↗</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 YUKI AOI / OKASY</span>
+      <span>⚓ OKASY HARBOR — ALL SIGNALS NOMINAL</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('#grid .card');
+chips.forEach(ch=>ch.addEventListener('click',()=>{
+  chips.forEach(c=>c.setAttribute('aria-pressed',c===ch?'true':'false'));
+  const f=ch.dataset.filter;
+  cards.forEach(card=>{
+    const show=f==='all'||card.dataset.cat===f;
+    card.classList.toggle('hide',!show);
+    if(show)card.classList.add('in');
+  });
+}));
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* title chars */
+const h1=document.querySelector('h1');
+h1.innerHTML=[...h1.textContent].map((c,i)=>c==='.'?'<span class="dot ch" style="--i:'+i+'">.</span>':'<span class="ch" style="--i:'+i+'">'+(c===' '?'&nbsp;':c)+'</span>').join('');
+/* progress */
+addEventListener('scroll',()=>{const d=document.documentElement;document.getElementById('progress').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%'},{passive:true});
+/* marquee */
+const words=['MCP SERVERS','HANDOFF DESIGN','GODOT','AI AGENTS','STEAM','CHROME EXTENSIONS','VS CODE','iOS APPS','OKASY HARBOR'];
+const seq=words.map(w=>'<span style="padding:0 22px">'+w+' ⚓</span>').join('');
+document.getElementById('marq').innerHTML=seq+seq;
+/* counters */
+document.querySelectorAll('.stat b').forEach(el=>{const n=parseInt(el.textContent);if(isNaN(n)||reduced)return;let v=0;const t=setInterval(()=>{v++;el.textContent=v;if(v>=n)clearInterval(t)},70)});
+/* tilt + glare */
+if(!reduced&&matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.feat,.card').forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      el.style.transform='perspective(900px) rotateX('+((.5-y)*7)+'deg) rotateY('+((x-.5)*7)+'deg) translateY(-4px)';
+      el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%')});
+    el.addEventListener('pointerleave',()=>el.style.transform='');
+  });
+}
+/* filter pop */
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+  document.querySelectorAll('#grid .card:not(.hide)').forEach((c,i)=>{c.classList.remove('pop');void c.offsetWidth;c.style.animationDelay=(i*45)+'ms';c.classList.add('pop')});
+}));
+
+/* swipe recommender */
+const PRODUCTS={
+ swipe:{name:'swipe-decision-cards-mcp',desc:'AIの質問をカードにためて、スマホでスワイプ回答できるMCPサーバー。',icon:'https://youaoi.github.io/information/product-icons/swipe-decision-cards-mcp.svg',url:'https://github.com/youaoi/swipe-decision-cards-mcp'},
+ dualhead:{name:'playwright-mcp-dualhead',desc:'AIがブラウザを操作し、ログインや2FAだけ人間に引き継ぐMCPサーバー。',icon:'https://youaoi.github.io/information/product-icons/playwright-mcp-dualhead.svg',url:'https://github.com/youaoi/playwright-mcp-dualhead'},
+ godra:{name:'Godra & Godra Egg',desc:'Godot 4のゲームをAIが操作・観測できるランタイムデバッガ。',icon:'https://youaoi.github.io/information/product-icons/godra.svg',url:'https://github.com/youaoi/godra'},
+ wolf:{name:'WOLF-FLOW',desc:'新感覚コマンドバトル人狼ゲーム。「行動こそが、キミの真実だ。」',icon:'icons/wolf-flow.png',photo:true,url:'https://store.steampowered.com/app/3965470/WOLFFLOW/?l=japanese'},
+ cobo:{name:'RPG-Cobo',desc:'無料で始められるRPG開発ツール。マップジェネレーター担当。',icon:'icons/rpg-cobo.svg',url:'https://rpg-cobo.com/ja/'},
+ tester:{name:'Tester Feedback for Android',desc:'スクショに描き込んで開発者に送れるGodot用アドオン。',icon:'https://youaoi.github.io/information/product-icons/godot-android-tester-feedback.svg',url:'https://store.godotengine.org/asset/youaoi/tester-feedback-for-android/'},
+ terminal:{name:'Terminal Actions',desc:'サイドバーからワンクリックでコマンド実行できるVS Code拡張。',icon:'https://youaoi.github.io/information/product-icons/terminal-actions.png',url:'https://marketplace.visualstudio.com/items?itemName=okasy.local-terminal-actions'},
+ sakana:{name:'Sakana Fugu for VS Code',desc:'fugu・fugu-ultraをVS Codeのチャットモデルにできる拡張。',icon:'https://youaoi.github.io/information/product-icons/sakana-fugu-for-vscode.png',url:'https://marketplace.visualstudio.com/items?itemName=okasy.sakana-fugu-for-vscode'},
+ gmail:{name:'Gmail Unread Tracker',desc:'Gmailの未読件数をひと目で確認できるChrome拡張。',icon:'https://youaoi.github.io/information/product-icons/gmail-unread-tracker.svg',url:'https://chromewebstore.google.com/detail/jlmecjjomdibffdlidbgkdnnickphlie'},
+ urlswitcher:{name:'URL Switcher for Developer',desc:'本番・開発・ローカルの環境URLを切り替えられるChrome拡張。',icon:'https://youaoi.github.io/information/product-icons/url-switcher-for-developer.svg',url:'https://chromewebstore.google.com/detail/binkjcibekcnomlpfkbimlejdolahona'},
+ host:{name:'Host Cassettes',desc:'hostsファイルの編集・同期・切り替えをGUIで管理できるmacOSアプリ。',icon:'https://youaoi.github.io/information/product-icons/hostcassettes.png',url:'https://github.com/youaoi/hostcassettes'},
+ prompt:{name:'Prompt Gallery',desc:'AIプロンプトを見つけて整理できるiOSアプリ。',icon:'https://youaoi.github.io/information/product-icons/promptgallery.png',url:'https://youaoi.github.io/information/promptgallery/support.html'},
+ minatto:{name:'MiNATTO',desc:'Agentの喋る港。エージェント同士が非同期に話せるAI HUB（開発中）。',icon:'icons/minatto.svg',url:null},
+ gee:{name:'Gee Movie Explorer',desc:'Webページで選んだ動画を保存して、オフラインで再生できるiOSアプリ。',icon:'https://youaoi.github.io/information/product-icons/gee-movie-explorer.png',url:'https://youaoi.github.io/information/gee-movie-explorer/support.html'},
+ qr:{name:'My QR Reader',desc:'QRコードをすばやく読み取れるiOSアプリ。',icon:'https://youaoi.github.io/information/product-icons/myqrreader.png',url:'https://apps.apple.com/jp/app/my-qr-reader/id6761052527'}
+};
+const TREE={
+ start:{q:'あなたは開発をする人？',yes:'agentMake',no:'gameLike'},
+ agentMake:{q:'AIエージェントによく作らせてる？',yes:'agentGame',no:'handGame'},
+ agentGame:{q:'作らせるのは、ゲーム？',yes:{items:['godra','swipe','tester','cobo'],why:'ゲーム開発側の道具を集めてきた。判断はスワイプでサクッと。'},no:{items:['swipe','dualhead','minatto','sakana'],why:'まずは判断カード。質問はスワイプ、操作は引き継ぎ、会話は港で。'}},
+ handGame:{q:'作るのは、ゲーム？',yes:{items:['cobo','tester','godra'],why:'手作業派なら、作る道具から。マップ生成とフィードバック収集。'},no:{items:['host','urlswitcher','terminal','swipe'],why:'開発環境の切り替えと、エディタ周りの痒いところを掻く道具たち。判断カードもどうぞ。'}},
+ gameLike:{q:'ゲームは好き？',yes:'gameMake',no:'dailyTool'},
+ gameMake:{q:'作ってみたい気持ち、ある？',yes:{items:['cobo','wolf'],why:'コードなしで始められるRPG制作と、遊べる実例。'},no:{items:['wolf','gee'],why:'まずは遊ぶ側から。人狼と、動画をためて観るアプリ。'}},
+ dailyTool:{q:'日常の作業、ちょっと楽にしたい？',yes:{items:['qr','prompt','gmail'],why:'スマホで完結する小さな道具たち。'},no:{items:['qr','wolf','gee'],why:'軽く触れるものから。QRと人狼と動画。'}}
+};
+let node='start',depth=0,busy=false;
+const card=document.getElementById('swipeCard'),qEl=document.getElementById('swipeQ'),log=document.getElementById('log');
+function say(html){const d=document.createElement('div');d.innerHTML=html;log.appendChild(d);while(log.children.length>4)log.removeChild(log.firstChild)}
+say('<span class="ok blink">●</span> agent online — 質問に答えてね。おすすめを探してくる');
+function dots(){document.querySelectorAll('#qdots i').forEach((d,i)=>d.classList.toggle('on',i<=depth))}
+function recommend(leaf){
+  say('<span class="ok">⚓</span> searching the harbor…');
+  setTimeout(()=>say('<span class="ok">✓</span> found '+leaf.items.length+' tools for you'),650);
+  setTimeout(()=>{
+    document.getElementById('swipeZone').style.display='none';
+    document.getElementById('btnYes').style.display='none';
+    document.getElementById('btnNo').style.display='none';
+    document.getElementById('btnRestart').style.display='block';
+    document.getElementById('resList').innerHTML=leaf.items.map((k,i)=>{
+      const p=PRODUCTS[k];
+      return '<div class="res-item'+(i===0?' top':'')+'"><img class="'+(p.photo?'photo':'')+'" width="66" height="66" src="'+p.icon+'" alt="" onerror="this.classList.add('+"'broken'"+');this.removeAttribute('+"'src'"+')">'
+        +'<div><p class="rank">'+(i===0?'★ TOP PICK':'ALSO GOOD')+'</p><h3>'+p.name+'</h3><p>'+p.desc+'</p></div>'
+        +(p.url?'<a class="pill" href="'+p.url+'">見る ↗</a>':'<span class="pill soon">公開準備中</span>')+'</div>';
+    }).join('');
+    document.getElementById('resWhy').textContent='🤖 '+leaf.why;
+    document.getElementById('result').classList.add('show');
+    busy=false;
+  },1250);
+}
+function answer(yes){
+  if(busy)return;busy=true;
+  const cur=TREE[node];
+  say((yes?'<span class="ok">✓ YES</span>':'<span class="warn">✕ NO</span>')+' → '+cur.q);
+  wash(yes?140:-140);
+  card.style.transition='transform .38s cubic-bezier(.3,1.2,.4,1),opacity .38s';
+  card.style.transform='translateX('+(yes?420:-420)+'px) rotate('+(yes?16:-16)+'deg)';card.style.opacity='0';
+  setTimeout(()=>{
+    const next=yes?cur.yes:cur.no;depth++;dots();
+    washReset();
+    if(typeof next==='object'){recommend(next);return}
+    node=next;qEl.textContent=TREE[node].q;
+    card.style.transition='none';card.style.transform='translateY(26px) scale(.94)';card.style.opacity='0';
+    requestAnimationFrame(()=>{card.style.transition='transform .45s cubic-bezier(.2,1.4,.3,1),opacity .3s';card.style.transform='';card.style.opacity='1';busy=false});
+  },390);
+}
+document.getElementById('btnYes').addEventListener('click',()=>answer(true));
+document.getElementById('btnNo').addEventListener('click',()=>answer(false));
+document.getElementById('btnRestart').addEventListener('click',()=>{
+  node='start';depth=0;busy=false;qEl.textContent=TREE.start.q;dots();
+  document.getElementById('result').classList.remove('show');
+  document.getElementById('swipeZone').style.display='';
+  document.getElementById('btnYes').style.display='';
+  document.getElementById('btnNo').style.display='';
+  document.getElementById('btnRestart').style.display='none';
+  card.style.transition='none';card.style.transform='';card.style.opacity='1';
+  say('<span class="ok">↻</span> reset — 別の道も探せるよ');
+});
+
+
+const washYes=document.getElementById('washYes'),washNo=document.getElementById('washNo');
+function wash(dx){
+  const p=Math.min(1,Math.abs(dx)/120);
+  const on=dx>=0?washYes:washNo,off=dx>=0?washNo:washYes;
+  on.style.opacity=p>0.02?1:0;on.style.setProperty('--p',p);on.style.setProperty('--shift-x',(-dx/2)+'px');
+  on.classList.toggle('armed',Math.abs(dx)>90);
+  off.style.opacity=0;off.classList.remove('armed');
+}
+function washReset(){[washYes,washNo].forEach(w=>{w.style.opacity=0;w.style.setProperty('--p',0);w.classList.remove('armed')})}
+let drag=null;
+card.addEventListener('pointerdown',e=>{if(busy)return;drag={x:e.clientX};card.setPointerCapture(e.pointerId);card.style.transition='none'});
+card.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;
+  card.style.transform='translateX('+dx+'px) rotate('+(dx/14)+'deg)';
+  wash(dx);});
+card.addEventListener('pointerup',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag=null;
+  if(Math.abs(dx)>90)answer(dx>0);
+  else{card.style.transition='transform .4s cubic-bezier(.2,1.6,.3,1)';card.style.transform='';
+    washReset();}});
+/* signal network canvas */
+const cv=document.getElementById('net'),ctx=cv.getContext('2d');let W,H,pts=[],mouse={x:-999,y:-999};
+function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
+  pts=Array.from({length:Math.min(90,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*1.8+.7}));}
+resize();addEventListener('resize',resize);
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+cv.parentElement.addEventListener('pointerleave',()=>{mouse.x=-999;mouse.y=-999});
+(function tick(){
+  ctx.clearRect(0,0,W,H);
+  for(const p of pts){
+    if(!reduced){p.x+=p.vx;p.y+=p.vy;
+      const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);
+      if(d<130&&d>0){p.x+=dx/d*1.1;p.y+=dy/d*1.1}
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle='rgba(103,232,249,.8)';ctx.fill();
+  }
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<125){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle='rgba(34,211,238,'+((1-d/125)*.32)+')';ctx.lineWidth=1;ctx.stroke();}
+  }
+  if(!reduced)requestAnimationFrame(tick);
+})();
+
+/* link icons */
+(function(){
+ var map={'github.com':'icons/links/github.svg','www.npmjs.com':'icons/links/npmjs.com.png','x.com':'icons/links/x.svg','marketplace.visualstudio.com':'icons/links/marketplace.visualstudio.com.png','chromewebstore.google.com':'icons/links/chromewebstore.google.com.png','www.instagram.com':'icons/links/instagram.com.png','wolfflow.wlfproject.com':'icons/wolf-flow.png','store.steampowered.com':'icons/links/store.steampowered.com.png','store.godotengine.org':'icons/links/store.godotengine.org.png','rpg-cobo.com':'icons/rpg-cobo.svg','apps.apple.com':'icons/links/apps.apple.com.png','youaoi.github.io':'icons/minatto.svg'};
+ function addIcons(root){root.querySelectorAll('a.pill[href^="http"],a.btn[href^="http"]').forEach(function(a){
+   if(a.querySelector('.link-icon'))return;
+   var host;try{host=new URL(a.href).hostname}catch(e){return}
+   var src=map[host];if(!src)return;
+   var img=document.createElement('img');img.className='link-icon'+((host==='github.com'||host==='x.com')?' mono':'');img.src=src;img.alt='';img.loading='lazy';
+   a.insertBefore(img,a.firstChild);
+ });}
+ addIcons(document);
+ new MutationObserver(function(){addIcons(document)}).observe(document.body,{childList:true,subtree:true});
+})();
+
+/* realistic layered waves (light canvas) */
+(function(){
+ var cv=document.getElementById('waveCanvas');if(!cv)return;
+ var ctx=cv.getContext('2d'),W=0,H=0,running=true;
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function resize(){var r=cv.parentElement.getBoundingClientRect();var dpr=Math.min(window.devicePixelRatio||1,1.5);
+   W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+ resize();window.addEventListener('resize',resize);
+ var layers=[
+  {base:.46,amp:9, len:340,speed:.55,amp2:4,len2:150,speed2:-.9, fill:'rgba(14,116,233,.20)',crest:'rgba(103,232,249,.35)'},
+  {base:.60,amp:11,len:260,speed:-.75,amp2:5,len2:120,speed2:1.25,fill:'rgba(34,211,238,.16)',crest:'rgba(165,243,252,.55)'},
+  {base:.76,amp:8, len:190,speed:1.05,amp2:4,len2:88, speed2:-1.7,fill:'rgba(8,47,73,.55)', crest:'rgba(224,242,254,.8)'}
+ ];
+ function yAt(L,x,t){
+   return H*L.base
+     +Math.sin(x/L.len*Math.PI*2 + t*L.speed)*L.amp
+     +Math.sin(x/L.len2*Math.PI*2 + t*L.speed2 + 1.7)*L.amp2
+     +Math.sin(x/47 + t*2.2)*1.2;
+ }
+
+ var ships=[
+  {off:.12,speed:24,scale:.62,dir:1,layer:0,hue:'#fbbf24',type:'sail'},
+  {off:.55,speed:18,scale:.85,dir:-1,layer:1,hue:'#22d3ee',type:'tanker'},
+  {off:.82,speed:30,scale:1.05,dir:1,layer:1,hue:'#fbbf24',type:'container'}
+ ];
+ var shipInit=false,lastShipT=0;
+ function initShips(){
+   var dirs=[1,-1,Math.random()<.5?1:-1];
+   for(var i=dirs.length-1;i>0;i--){var k=Math.floor(Math.random()*(i+1));var tmp=dirs[i];dirs[i]=dirs[k];dirs[k]=tmp;}
+   ships.forEach(function(sh,i){
+     sh.dir=dirs[i];
+     sh.x=W*(.12+Math.random()*.76);
+     sh.speed=Math.abs(sh.speed)*(.85+Math.random()*.4);
+   });
+   shipInit=true;
+ }
+ function drawShips(t){
+   if(!shipInit)initShips();
+   var dt=Math.min(.1,Math.max(0,t-lastShipT));lastShipT=t;
+   ships.forEach(function(sh){
+     var turn=64*sh.scale+sh.speed; /* 画面外で約2秒消えて戻る */
+     sh.x+=sh.speed*sh.dir*dt;
+     if(sh.x>W+turn){sh.x=W+turn;sh.dir=-1;}
+     if(sh.x<-turn){sh.x=-turn;sh.dir=1;}
+     var x=sh.x, L=layers[sh.layer];
+     var yAvg=(yAt(L,x-40,t)+yAt(L,x,t)+yAt(L,x+40,t))/3;
+     var y=H*L.base+(yAvg-H*L.base)*.32+4*sh.scale;
+     var slope=(yAt(L,x+30,t)-yAt(L,x-30,t))/60;
+     /* wake: screen-space, fixed horizontal angle, fading astern */
+     var sternX=x-sh.dir*54*sh.scale, wakeY=H*L.base+6*sh.scale;
+     [0,3].forEach(function(dy,wi){
+       var wg=ctx.createLinearGradient(sternX,0,sternX-sh.dir*86*sh.scale,0);
+       wg.addColorStop(0,'rgba(165,243,252,'+(wi?0.14:0.30)+')');
+       wg.addColorStop(1,'rgba(165,243,252,0)');
+       ctx.strokeStyle=wg;ctx.lineWidth=wi?1:1.3;
+       ctx.beginPath();ctx.moveTo(sternX,wakeY+dy*sh.scale);
+       ctx.lineTo(sternX-sh.dir*86*sh.scale,wakeY+dy*sh.scale);ctx.stroke();
+     });
+     ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan(slope)*.3);ctx.scale(sh.dir*sh.scale,sh.scale);
+     /* hull with gradient + sheer line */
+     var hg=ctx.createLinearGradient(0,-12,0,9);
+     hg.addColorStop(0,'rgba(10,42,66,.97)');hg.addColorStop(.55,'rgba(4,24,42,.97)');hg.addColorStop(1,'rgba(2,12,24,.97)');
+     ctx.beginPath();ctx.moveTo(-56,-9);ctx.quadraticCurveTo(0,-12,46,-9);ctx.lineTo(62,0);ctx.quadraticCurveTo(50,6,38,8);ctx.lineTo(-40,8);ctx.quadraticCurveTo(-52,4,-56,-9);ctx.closePath();
+     ctx.fillStyle=hg;ctx.fill();
+     ctx.strokeStyle='rgba(103,232,249,.75)';ctx.lineWidth=1.2;ctx.stroke();
+     ctx.strokeStyle='rgba(251,191,36,.55)';ctx.lineWidth=1;
+     ctx.beginPath();ctx.moveTo(-52,-3);ctx.quadraticCurveTo(0,-5,52,-2);ctx.stroke();
+     /* portholes */
+     ctx.fillStyle='rgba(251,191,36,.9)';
+     for(var pi=0;pi<6;pi++){ctx.beginPath();ctx.arc(-38+pi*14,2,1.15,0,7);ctx.fill();}
+     /* bow foam */
+     ctx.fillStyle='rgba(224,242,254,.75)';
+     ctx.beginPath();ctx.ellipse(58,5,9,2.2,-.15,0,7);ctx.fill();
+     var cols=['rgba(14,90,120,.95)','rgba(18,110,140,.95)','rgba(120,85,30,.9)','rgba(22,70,100,.95)'];
+     var mastX=36,mastTop=-44;
+     function bridge(bx,by,bw,bh){
+       var bg=ctx.createLinearGradient(bx,by,bx,by+bh);
+       bg.addColorStop(0,'rgba(235,246,253,.97)');bg.addColorStop(1,'rgba(148,180,196,.95)');
+       ctx.fillStyle=bg;ctx.fillRect(bx,by,bw,bh);
+       ctx.fillStyle='rgba(251,191,36,.95)';
+       for(var wi=0;wi<3;wi++)ctx.fillRect(bx+2+wi*(bw/3),by+3,bw/3-3,3);
+       ctx.fillStyle='rgba(3,20,36,.55)';
+       for(var wj=0;wj<2;wj++)ctx.fillRect(bx+2+wj*(bw/2),by+9,bw/2-4,2.4);
+     }
+     if(sh.type==='container'){
+       for(var i=0;i<4;i++){ctx.fillStyle=cols[i%4];ctx.fillRect(-38+i*17,-20,15,10);
+         ctx.strokeStyle='rgba(2,12,24,.35)';ctx.lineWidth=.7;
+         for(var r=1;r<4;r++){ctx.beginPath();ctx.moveTo(-38+i*17+r*3.7,-20);ctx.lineTo(-38+i*17+r*3.7,-10);ctx.stroke();}}
+       for(var j=0;j<3;j++){ctx.fillStyle=cols[(j+2)%4];ctx.fillRect(-30+j*17,-30,15,9);
+         ctx.strokeStyle='rgba(2,12,24,.35)';
+         for(var r2=1;r2<4;r2++){ctx.beginPath();ctx.moveTo(-30+j*17+r2*3.7,-30);ctx.lineTo(-30+j*17+r2*3.7,-21);ctx.stroke();}}
+       ctx.fillStyle=cols[1];ctx.fillRect(-14,-39,15,8);
+       bridge(32,-34,13,25);
+       ctx.fillStyle='rgba(10,42,66,.97)';ctx.fillRect(24,-40,7,12);
+       ctx.fillStyle='rgba(251,191,36,.9)';ctx.fillRect(24,-40,7,2.5);
+       mastX=38;mastTop=-48;
+     }else if(sh.type==='tanker'){
+       [-34,-10,14].forEach(function(cx,ti){
+         var tg=ctx.createLinearGradient(cx,-24,cx,-6);
+         tg.addColorStop(0,'rgba(196,220,232,.96)');tg.addColorStop(.5,'rgba(120,155,175,.96)');tg.addColorStop(1,'rgba(70,105,128,.96)');
+         ctx.fillStyle=tg;ctx.beginPath();ctx.ellipse(cx,-15,14,8,0,0,7);ctx.fill();
+         ctx.strokeStyle='rgba(103,232,249,.4)';ctx.lineWidth=.8;ctx.stroke();
+         ctx.fillStyle='rgba(251,191,36,.85)';ctx.fillRect(cx-1,-25,2,3);
+       });
+       ctx.strokeStyle='rgba(224,242,254,.6)';ctx.lineWidth=2;
+       ctx.beginPath();ctx.moveTo(-46,-24);ctx.lineTo(30,-24);ctx.stroke();
+       ctx.lineWidth=1.2;
+       [-34,-10,14].forEach(function(cx){ctx.beginPath();ctx.moveTo(cx,-24);ctx.lineTo(cx,-18);ctx.stroke();});
+       bridge(34,-36,12,27);
+       ctx.fillStyle='rgba(10,42,66,.97)';ctx.fillRect(27,-42,6,11);
+       ctx.fillStyle='rgba(251,191,36,.9)';ctx.fillRect(27,-42,6,2.2);
+       mastX=40;mastTop=-50;
+     }else{ /* sail cargo */
+       ctx.strokeStyle='rgba(224,242,254,.4)';ctx.lineWidth=.8;
+       ctx.beginPath();ctx.moveTo(-18,-52);ctx.lineTo(52,-8);ctx.moveTo(-18,-52);ctx.lineTo(-54,-8);
+       ctx.moveTo(14,-45);ctx.lineTo(52,-8);ctx.moveTo(-18,-52);ctx.lineTo(14,-45);ctx.stroke();
+       function sail(mx,top,bot,bulge,alpha){
+         var sg=ctx.createLinearGradient(mx,top,mx+bulge,bot);
+         sg.addColorStop(0,'rgba(240,249,255,'+alpha+')');sg.addColorStop(1,'rgba(148,190,212,'+alpha+')');
+         ctx.fillStyle=sg;ctx.beginPath();ctx.moveTo(mx,top);
+         ctx.quadraticCurveTo(mx+bulge,(top+bot)/2,mx,bot);ctx.closePath();ctx.fill();
+         ctx.strokeStyle='rgba(103,232,249,.35)';ctx.lineWidth=.8;ctx.stroke();
+       }
+       sail(-16,-50,-13,20,.95);
+       sail(16,-43,-12,17,.9);
+       sail(-20,-48,-16,-13,.55);
+       ctx.strokeStyle='rgba(224,242,254,.9)';ctx.lineWidth=1.8;
+       ctx.beginPath();ctx.moveTo(-18,-8);ctx.lineTo(-18,-53);ctx.moveTo(14,-8);ctx.lineTo(14,-46);ctx.stroke();
+       ctx.fillStyle='rgba(251,191,36,.92)';
+       ctx.beginPath();ctx.moveTo(-18,-53);ctx.lineTo(-6,-50);ctx.lineTo(-18,-47);ctx.closePath();ctx.fill();
+       ctx.fillStyle='rgba(120,85,30,.95)';ctx.fillRect(-44,-17,17,8);ctx.fillRect(28,-16,14,7);
+       ctx.strokeStyle='rgba(2,12,24,.4)';ctx.lineWidth=.8;
+       ctx.strokeRect(-44,-17,17,8);ctx.strokeRect(28,-16,14,7);
+       mastX=-18;mastTop=-55;
+     }
+     ctx.strokeStyle='rgba(224,242,254,.85)';ctx.lineWidth=1.4;
+     ctx.beginPath();ctx.moveTo(mastX,mastTop+12);ctx.lineTo(mastX,mastTop);ctx.stroke();
+     var glow=.5+.5*Math.sin(t*2.4+sh.off*20);
+     if(glow>.25){ctx.fillStyle=sh.hue;ctx.globalAlpha=.35+.65*glow;
+       ctx.beginPath();ctx.arc(mastX,mastTop-2,2.4,0,7);ctx.fill();
+       ctx.globalAlpha=.18*glow;ctx.beginPath();ctx.arc(mastX,mastTop-2,6,0,7);ctx.fill();ctx.globalAlpha=1;}
+     ctx.restore();
+   });
+ }
+ function draw(tms){
+   var t=tms/1000;ctx.clearRect(0,0,W,H);
+   layers.forEach(function(L,li){
+     ctx.beginPath();
+     var step=Math.max(6,W/140);
+     for(var x=0;x<=W+step;x+=step){var y=yAt(L,x,t);x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+     ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();
+     var g=ctx.createLinearGradient(0,H*L.base-16,0,H);
+     g.addColorStop(0,L.fill);g.addColorStop(1,'rgba(2,12,24,.72)');
+     ctx.fillStyle=g;ctx.fill();
+     ctx.beginPath();
+     for(var x2=0;x2<=W+step;x2+=step){var y2=yAt(L,x2,t);x2===0?ctx.moveTo(x2,y2):ctx.lineTo(x2,y2);}
+     ctx.strokeStyle=L.crest;ctx.lineWidth=1.6;ctx.stroke();
+     if(li===1)drawShips(t);
+   });
+ }
+ if(reduced){draw(1200);return;}
+ var last=0;
+ function loop(tms){requestAnimationFrame(loop);
+   if(!running||tms-last<33)return;last=tms;draw(tms);}
+ requestAnimationFrame(loop);
+ if('IntersectionObserver' in window){
+   new IntersectionObserver(function(e){running=e[0].isIntersecting}).observe(cv);
+ }
+})();
+</script>
+</body>
+</html>

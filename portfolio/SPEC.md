@@ -1,0 +1,56 @@
+# YUKI AOI ポートフォリオ刷新 — 方針（2026-12-29 本人決定）
+
+- 対象: https://youaoi.github.io/information/ （repo youaoi/information、docs/index.html のみ。下層 privacy/support URL は不変）
+- 見せる相手: 開発者仲間・SNS。見出し英語、説明日本語
+- デザイン: A エージェント司令室ベース × E 港エッセンス（黒地、海図グリッド、灯台ビーコン、波、シアン信号色）
+- 名義: YUKI AOI 主役、OKASY は屋号として添える
+- タグライン: Designing the handoff between humans and AI agents.
+- About: 肩書き一行だけ、作品主役（会社名なし）
+- 構成: ヒーロー → Featured 3（swipe-decision-cards-mcp / playwright-mcp-dualhead / Godra）→ All Works 12件カテゴリ絞り込み → フッター GitHub/X
+- 動き: ほどよく（波、スクロール出現、ホバー、カーソル点滅、prefers-reduced-motion対応）
+- リンク: GitHub youaoi / X @youaoi0819。懸賞用Xは載せない
+- 進め方: プレビュー確認後に本番反映。OG画像は本番時に作成
+- プレビュー: index.html（アイコンと下層リンクは本番URL絶対参照。本番化時は相対に戻す）
+- 落とした旧リンク: project-slug テンプレリンク、CONTRIBUTING、repoリンク（意図的）
+- 追加作品（2026-12-29本人指定）: WOLF-FLOW（担当：ゲームメカニクス／インフラ保守／サーバーサイド開発、Steam・公式・X・Instagram）、RPG-Cobo（担当：マップジェネレーター 村・街・城、公式・X）。GAMEカテゴリ新設、全14件。個人Instagramは載せない（作品公式は可）
+- アイコン: WOLF-FLOW公式favicon-192.png、RPG-Cobo公式favicon.svg（ダークモードで白化する指定を外したコピー）。本番時は docs/product-icons/ へ wolf-flow.png / rpg-cobo.svg として追加
+- v5（2026-12-29本人指示「もっとガリガリ動くように、構成もがっつり変えていい」）: ヒーロー2カラム化＋スワイプ回答デモ（ドラッグ/ボタン、ログ）、信号ネットワークcanvas（マウス反発）、灯台ビーム、マーキー、タイトル文字アニメ、統計カウントアップ、カード3Dチルト＋グレア、絞り込みポップ、スクロール進捗バー。prefers-reduced-motion対応維持
+- v6: スワイプデモを「おすすめ探し」に変更。4問（エージェント開発／ゲーム／ブラウザ自動化／エディタ）→スコア集計→ログで検索演出→おすすめプロダクトカード（アイコン・理由・リンク・もう一度探す）
+- v7: HANDOFF CONSOLE外枠のカード感を外し、上下の水平線で区切るセクションに。ログも枠なし＋破線区切り。カードに見えるのはスワイプカード／結果カードだけ
+- v8: アキネイター式分岐ツリー（3問、全8経路）。結果は複数プロダクト（TOP PICK＋ALSO GOOD、各リンク付き）
+- v9: 判断カードの色変化を本家ソース（src/web/styles.css）に合わせた。--yes #129e68 / --no #f3485b、カード全面オーバーレイがドラッグ量に比例して濃くなり（最大.6）、閾値超えで .78＋中央アイコン拡大（armed）
+- v9.2: ラベル位置は本家 swipe.js の shiftStamp 通り、ドラッグ量の半分だけ逆へ戻す（右スワイプで左寄り、左スワイプで右寄り）
+- v9.3: エージェント側（最初YES）の結果を多様化。URL Switcher / Host Cassettes / Prompt Gallery を候補に追加し、経路ごとに顔ぶれが変わるようにした
+- v9.4: 最初の質問を「あなたは開発をする人？」に変更（YES=開発者向け分岐、NO=ゲーム/日常分岐）
+- v10: 開発YESの次に「作るのは、ゲーム？」を聞く。YES→AIに手伝わせたい？、NO→人間の操作をAIに任せたい？
+- v11: 質問を整理。軸は「誰か→領域→困りごと」。開発×非ゲームは「AIエージェントと一緒に開発してる？」で分岐し、NOは環境切り替え系。非開発側の矛盾（作る側／VS Code）を解消し「作ってみたい気持ち」「スマホで済ませたい？」に。Gee Movie Explorerを候補に追加
+- v12: 質問は全経路ちょうど3回。開発者側の結果からWOLF-FLOWを外した（WOLF-FLOWは非開発側のみ）
+- v13: MiNATTOを仮追加（開発中・COMING SOON、アイコンは仮の錨SVG）。swipeを推し増し：エージェント開発経路でTOP PICK、ゲーム開発×AIと非エージェント開発経路にも登場
+- MiNATTOはAll Worksにも仮カード追加（MCP / COMING SOON）。統計は15 PRODUCTS / 4 MCP SERVERSに更新。アイコンは仮SVG、本番時は正式アイコンに差し替え
+- v14: 開発YESのQ2を「AIエージェントによく作らせてる？」に変更。YES→Q3「作らせるのは、ゲーム？」、NO→Q3「作るのは、ゲーム？」
+- v15: assets-box（非公開・公開予定）をAll WorksにCOMING SOONカード追加。レコメンドには入れない。統計16 PRODUCTS。アイコンは仮SVG
+- v16: GODOTカテゴリをGAMEにマージ（assets-box・Tester FeedbackがGAME入り、絞り込みはALL/GAME/MCP/APP/CHROME/VS CODE）
+- v17: ヒーロー日本語文を「その受け渡しを設計し、あなたのコアバリューを発揮させます。」に変更
+- v18: コンソールログの agent online の●を点滅
+- v19: リンクボタンに小さいサイトアイコン（GitHub/npm/X/Steam/App Store/Chrome/VS Code/Godot/Instagram/公式サイト）。icons/links/にローカル保存、本番時はdocs配下へコピー
+- v20: 波をcanvasの3層サイン合成に変更（逆方向・速度差・泡の稜線、30fps・画面外停止・DPR上限1.5で軽量）
+- v21: リンクアイコンを13px・フチなし（白背景/角丸削除）。暗い背景のsubボタンではGitHub/Xアイコンを白反転
+- 単一ファイル版 index-single.html 作成（全アイコンをdata URI埋め込み、大きいPNGは160pxに縮小）。mhtmlはPages配信で表示されずダウンロード扱いになるため、単一HTMLが代替
+- v22: リンクアイコンがカード画像CSSに負けて巨大化していたのを修正（.pill .link-iconでリセット）。GitHub/Xは透明背景SVGに差し替え。単一ファイル版も再生成
+- v23: プロダクトカード統一リメイク。カテゴリ表記を「分類 — 種別」に統一、LIVE/COMING SOONバッジ、担当はrole行、フッター（リンク＋doclinks）を下揃え・doclinksなしは空行で高さ統一、グリッド等高、Prompt Gallery/Geeに詳細ボタン追加、準備中は「公開準備中」ピル。ALL WORKS説明の14→16修正
+- v24: ヒーロー/フッターの.btn（GitHub/X）にもアイコン追加。詳細ボタン（youaoi.github.io）は錨アイコン
+- v25: 波の上に交易船3隻（コンテナ船シルエット、波に合わせて上下・傾き、航跡、マスト灯点滅、左右両方向）
+- v25修正: drawShips定義が入っておらず船が出なかったバグ修正
+- v26: 交易船コンテナを港トーン（深い青緑＋くすんだ琥珀）に。船の上下は波平均の32%に抑え傾きも弱めて安定感
+- v27: 交易船3艘を別デザインに（帆船貨物船／タンカー／コンテナ船）
+- v28: 交易船は画面端で向きを変えて往復（消えない）。初期位置・速度・向きはランダム、ただし右向きと左向きが必ず両方いる
+- v29: 交易船は画面外まで出て、約2秒消えてから向きを変えて戻る
+- v30: タンカーの速度が負数で端にスタックしていたバグ修正。船速も少し上げて動きを分かりやすく
+- v31: 交易船3艘を高精細化（船体グラデーション・舷窓の灯り・船首波・航跡2本、コンテナのリブ、タンカーのタンク陰影と配管、帆船の張り綱と帆の陰影・旗）。トーンは維持
+- v32: 航跡を船の回転から分離し、画面座標で水平固定・後方へフェード
+- v33: アイコン領域を固定（min/max/aspect-ratio/flex固定、結果画像にwidth/heightとonerrorでタイル維持）。RPG-Cobo SVGの余分な}も修正
+- v34: v33のmin-widthがリンクアイコンにも効いて巨大化したバグ修正（:not(.link-icon)＋リンクアイコン側にもmin/max固定）
+- v35 本番反映: docs/index.html を main へ直接反映（commit 1f78387）。OG画像 og.png はバイナリのためsnapshot不可、ブラウザ経由アップロード中
+- OG画像 docs/og.png もブラウザ経由で main へ反映（commit 1d8afd7）。本番反映完了、Pagesビルド待ち
+- v36: 結果カードTOP PICK内のリンクアイコンが .res-item.top img に負けて巨大化していたのを修正。全プロダクト画像ルールを :not(.link-icon) に統一
+- 監査: audit.py（Playwright MCP、公開URL用）と tools/audit.py（standalone、ローカル/CI用）＋ .githooks/pre-push をリポジトリへ追加（commit 2bca058）。GitHub Actions workflowはコネクター権限403で未追加
