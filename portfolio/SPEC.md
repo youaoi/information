@@ -54,3 +54,4 @@
 - OG画像 docs/og.png もブラウザ経由で main へ反映（commit 1d8afd7）。本番反映完了、Pagesビルド待ち
 - v36: 結果カードTOP PICK内のリンクアイコンが .res-item.top img に負けて巨大化していたのを修正。全プロダクト画像ルールを :not(.link-icon) に統一
 - 監査: audit.py（Playwright MCP、公開URL用）と tools/audit.py（standalone、ローカル/CI用）＋ .githooks/pre-push をリポジトリへ追加（commit 2bca058）。GitHub Actions workflowはコネクター権限403で未追加
+- assets-box公開（2026-12-30）：カタログ https://youaoi.github.io/assets-box/ （175体）へリンクしLIVE化。レコメンドには入れないまま
