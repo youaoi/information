@@ -80,7 +80,7 @@
   <h2>情報の共有</h2>
   <ul>
     <li><strong>Google LLC</strong>: 利用状況・クラッシュ情報・端末の情報・識別子・広告 ID は、Google のサービス（Firebase・Google Analytics・Crashlytics）に送られ、保存されます。</li>
-    <li><strong>Epic Games, Inc.</strong>: 「ネットでもつなぐ」をオンにして遠くの相手と遊ぶとき、Epic Online Services の中継を使います。このとき、Epic Games は、端末ごとに作られる番号（Epic のアカウントは使わず、名前とは結びつきません）と、IP アドレス・つないだ時刻・通信の量を扱います。ゲームの中身（手・ニックネーム・おもちゃの印）は部屋ごとの鍵で暗号化して送るため、Epic Games にも私たちにも読めません。</li>
+    <li><strong>Epic Games, Inc.</strong>: 「ネットでもつなぐ」をオンにして遠くの相手と遊ぶとき、Epic Online Services の中継を使います。このとき、Epic Games は、端末ごとに作られる番号（Epic のアカウントは使わず、名前とは結びつきません）、つなぐための情報（IP アドレスなど）、通信の品質（待ち時間など）を扱います。遊びの中身（手・ニックネーム・おもちゃの印）は招待ごとの鍵で暗号にして送るため、Epic Games にも私たちにも読めません。</li>
     <li><strong>外部の AI のサービス</strong>（Anthropic・OpenAI・Google・TypeSafe など）: 自分でキーを入れて有効にしたときだけ、AI の手を決めるために、盤面と出せる手の情報が送られます。名前・ニックネームは含みません。扱いは各サービスの規約によります。</li>
     <li><strong>Cloudflare, Inc.</strong>: 試験版の報告は、Cloudflare のサービスで受け取り、保存します。</li>
   </ul>
@@ -166,7 +166,7 @@
   <h2>Data Sharing</h2>
   <ul>
     <li><strong>Google LLC</strong>: usage, crash information, device information, identifiers, and the advertising ID are sent to and stored by Google services (Firebase, Google Analytics, Crashlytics).</li>
-    <li><strong>Epic Games, Inc.</strong>: when you turn on "Connect over the internet" and play with someone far away, the App uses the Epic Online Services relay. Epic Games then handles an ID created per device (no Epic account is used, and it is not tied to your name), your IP address, connection times, and the amount of traffic. Game content (moves, nicknames, toy marks) is encrypted with a per-room key, so neither Epic Games nor we can read it.</li>
+    <li><strong>Epic Games, Inc.</strong>: when you turn on "Connect over the internet" and play with someone far away, the App uses the Epic Online Services relay. Epic Games then handles an ID created per device (no Epic account is used, and it is not tied to your name), information needed to connect (such as your IP address), and connection quality (such as latency). The contents of play (moves, nicknames, toy marks) are encrypted with a key for each invitation, so neither Epic Games nor we can read it.</li>
     <li><strong>External AI services</strong> (Anthropic, OpenAI, Google, TypeSafe, etc.): only when you enter your own key and enable one, the board state and available moves are sent to it to decide the AI's move. Names and nicknames are not included. Each service's terms apply.</li>
     <li><strong>Cloudflare, Inc.</strong>: test-build reports are received and stored using Cloudflare services.</li>
   </ul>
