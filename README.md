@@ -32,6 +32,12 @@ GitHub Pages で公開されています: https://youaoi.github.io/information/
 
 ### App
 
+#### アソビBOXX（iOS / Android・公開準備中）
+- ひとりでも、ともだちとでも遊べる、盤とカードのゲームのアプリです
+- [プライバシーポリシー](https://youaoi.github.io/information/asobiboxx/privacy.html)
+- [利用規約](https://youaoi.github.io/information/asobiboxx/terms.html)
+- [サポート](https://youaoi.github.io/information/asobiboxx/support.html)
+
 #### My QR Reader
 - QRコードをすばやく読み取れるiOSアプリ
 - [プライバシーポリシー](https://youaoi.github.io/information/myqrreader/privacy.html)
