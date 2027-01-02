@@ -32,13 +32,13 @@ cp templates/support-template.html docs/{project-slug}/support.html
 - `<title>` と見出しをプロジェクト名に変更
 - 取得・利用する情報とその目的を記載
 - 情報の共有・保管・削除方針を記載
-- 問い合わせ先と最終更新日を更新
+- 問い合わせ先（X/GitHub Issues と、メールは `support+{project-slug}@okasy.jp`）と最終更新日を更新
 
 #### サポートページ (`support.html`)
 
 - `<title>` と見出しをプロジェクト名に変更
 - 機能概要、FAQ、トラブルシューティングを記載
-- 問い合わせ先を記載
+- 問い合わせ先（X/GitHub Issues と、メールは `support+{project-slug}@okasy.jp`）を記載
 
 ### 2. アイコンを追加する
 
